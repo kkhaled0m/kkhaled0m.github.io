@@ -1,615 +1,2158 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ضبط الفوضى التشغيلية للمكاتب الهندسية | مرجعية تشغيلية موحدة</title>
-    <meta name="description" content="منهجية عملية لتحويل الفوضى التشغيلية داخل المكاتب الهندسية إلى نظام موحد يربط الرسومات والرسائل والجداول والبيانات المالية في مرجعية واحدة دقيقة وقابلة للتتبع.">
-    <meta name="keywords" content="إدارة مشاريع هندسية، توثيق رقمي، ضبط إصدارات الرسومات، حوكمة البيانات، تقارير هندسية، مكاتب هندسية">
-    <!-- Google Fonts - خطوط عربية حديثة -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 (مجاني) للأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* RESET متقدم */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F6F1E7" />
+<meta name="description" content="Khaled Abdullatif — Integrated Project & Operations Solutions. Better-connected projects, better-working operations." />
+<title>Khaled Abdullatif — Integrated Project &amp; Operations Solutions</title>
 
-        html {
-            scroll-behavior: smooth;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Architects+Daughter&family=Caveat:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
 
-        body {
-            font-family: 'Tajawal', 'Cairo', sans-serif;
-            background-color: #f9fbfd;
-            color: #1e2f4e;
-            line-height: 1.6;
-            font-size: 1rem;
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F6F1E7',
+          paper2: '#EFE8DA',
+          ink: '#243038',
+          ink2: '#5A6B78',
+          terra: '#C05B3E',
+          olive: '#6E7F4E',
+          ochre: '#C99A3F',
+          slate: '#3F6484'
+        },
+        fontFamily: {
+          tech: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          head: ['Archivo', 'system-ui', 'sans-serif'],
+          hand: ['"Architects Daughter"', 'cursive'],
+          note: ['Caveat', 'cursive']
         }
+      }
+    }
+  };
+</script>
 
-        /* متغيرات الألوان */
-        :root {
-            --primary: #0a3b5b;
-            --primary-light: #1e4f6e;
-            --secondary: #e67e22;
-            --secondary-light: #f39c4b;
-            --gray-bg: #f1f5f9;
-            --text-dark: #1e2f4e;
-            --text-muted: #4a5b6e;
-            --white: #ffffff;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-            --border-radius: 16px;
-            --border-radius-sm: 8px;
-        }
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    background-color: #F6F1E7;
+    color: #243038;
+    background-image:
+      linear-gradient(rgba(63,100,132,0.085) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63,100,132,0.085) 1px, transparent 1px),
+      linear-gradient(rgba(63,100,132,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63,100,132,0.035) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(201,154,63,0.35); }
 
-        /* العناوين العامة */
-        h1, h2, h3 {
-            font-weight: 700;
-            line-height: 1.3;
-        }
+  /* ── Arabic typography: keep the blueprint soul, drop tracking that breaks cursive ── */
+  html[lang="ar"] .font-head { font-family: 'IBM Plex Sans Arabic', 'Archivo', sans-serif; }
+  html[lang="ar"] .font-tech { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace; }
+  html[lang="ar"] .font-hand { font-family: 'Aref Ruqaa', 'IBM Plex Sans Arabic', serif; }
+  html[lang="ar"] .font-note { font-family: 'Aref Ruqaa', 'IBM Plex Sans Arabic', serif; }
+  html[lang="ar"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="ar"] svg text { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace; }
 
-        h1 {
-            font-size: 2.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--white);
-        }
+  /* RTL-safe divide-x (Tailwind's divide-x assumes LTR) */
+  [dir="rtl"] .divide-x > :not([hidden]) ~ :not([hidden]) {
+    border-right-width: 1px;
+    border-left-width: 0;
+  }
 
-        h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.2rem;
-            position: relative;
-            display: inline-block;
-        }
+  /* hand-drawn pulse rings on blueprint nodes */
+  @keyframes pulseRing {
+    0%   { transform: scale(0.82); opacity: 0.55; }
+    70%  { transform: scale(1.85); opacity: 0; }
+    100% { transform: scale(1.85); opacity: 0; }
+  }
+  .pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseRing 2.8s cubic-bezier(.22,1,.36,1) infinite;
+  }
 
-        h2:after {
-            content: '';
-            display: block;
-            width: 70%;
-            height: 4px;
-            background: var(--secondary);
-            margin-top: 0.5rem;
-            border-radius: 4px;
-        }
+  @keyframes dashFlow { to { stroke-dashoffset: -1200; } }
+  .flow { animation: dashFlow 26s linear infinite; }
+  .flow-fast { animation: dashFlow 9s linear infinite; }
 
-        h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.8rem;
-            color: var(--primary);
-        }
+  @keyframes floaty {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-4px); }
+  }
+  .floaty { animation: floaty 6s ease-in-out infinite; }
 
-        /* روابط وأزرار */
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: 0.28;
+  }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--secondary);
-            color: var(--white);
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.2rem;
-            box-shadow: 0 8px 16px rgba(230, 126, 34, 0.2);
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
+  input, select, textarea { outline: none; }
+  input::placeholder, textarea::placeholder { color: rgba(90,107,120,0.45); }
 
-        .btn:hover {
-            background-color: #d35400;
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(230, 126, 34, 0.3);
-        }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--white);
-            box-shadow: none;
-        }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-ring, .flow, .flow-fast, .floaty { animation: none !important; }
+  }
+</style>
 
-        .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--primary);
-            border-color: var(--white);
-        }
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "framer-motion": "https://esm.sh/framer-motion@11.11.17?deps=react@18.3.1,react-dom@18.3.1"
+  }
+}
+</script>
 
-        /* تخطيط الصفحة */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* الهيدر */
-        header {
-            background-color: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-sm);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 1rem 0;
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            gap: 2.5rem;
-            list-style: none;
-            flex-wrap: wrap;
-        }
-
-        nav ul li a {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--primary);
-            transition: color 0.2s;
-            position: relative;
-        }
-
-        nav ul li a:hover {
-            color: var(--secondary);
-        }
-
-        nav ul li a:after {
-            content: '';
-            position: absolute;
-            width: 0%;
-            height: 2px;
-            background: var(--secondary);
-            bottom: -6px;
-            right: 0;
-            transition: width 0.3s;
-        }
-
-        nav ul li a:hover:after {
-            width: 100%;
-        }
-
-        /* أقسام الهيرو */
-        #hero {
-            background: linear-gradient(135deg, var(--primary) 0%, #123b56 100%);
-            color: var(--white);
-            padding: 5rem 0;
-            text-align: center;
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-            margin-bottom: 2rem;
-        }
-
-        #hero p {
-            font-size: 1.4rem;
-            max-width: 800px;
-            margin: 1rem auto;
-            opacity: 0.95;
-        }
-
-        /* أقسام عامة */
-        section {
-            padding: 5rem 0;
-        }
-
-        section:nth-of-type(even) {
-            background-color: var(--gray-bg);
-        }
-
-        /* قوائم مخصصة */
-        ul, ol {
-            list-style: none;
-            margin: 1.5rem 0;
-        }
-
-        ul li, ol li {
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        ul li i, ol li i {
-            color: var(--secondary);
-            font-size: 1.5rem;
-            min-width: 2rem;
-        }
-
-        /* بطاقات الحلول */
-        .solution-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .card {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .card i {
-            font-size: 2.8rem;
-            color: var(--secondary);
-            margin-bottom: 1.2rem;
-        }
-
-        .card h3 {
-            margin-bottom: 1rem;
-        }
-
-        /* قسم النتائج */
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .result-item {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-sm);
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.3rem;
-        }
-
-        .result-item i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        /* آلية العمل */
-        .steps {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            counter-reset: step-counter;
-        }
-
-        .step {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-sm);
-            flex: 1 1 200px;
-            position: relative;
-            text-align: center;
-        }
-
-        .step:before {
-            counter-increment: step-counter;
-            content: counter(step-counter);
-            background-color: var(--secondary);
-            color: white;
-            width: 3rem;
-            height: 3rem;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin: 0 auto 1.5rem auto;
-        }
-
-        /* تذييل الصفحة */
-        footer {
-            background-color: var(--primary);
-            color: var(--white);
-            text-align: center;
-            padding: 2rem;
-            font-size: 1.1rem;
-        }
-
-        /* معلومات الاتصال */
-        .contact-info {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-sm);
-            max-width: 600px;
-            margin: 2rem auto 0;
-            text-align: center;
-        }
-
-        .contact-info a {
-            color: var(--secondary);
-            font-weight: 600;
-            font-size: 1.3rem;
-            word-break: break-all;
-        }
-
-        .contact-info i {
-            margin-left: 0.5rem;
-        }
-
-        /* تكلفة النزيف */
-        .cost-highlight {
-            background-color: var(--primary);
-            color: white;
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            text-align: center;
-            font-size: 2rem;
-            font-weight: 700;
-            margin: 2rem 0;
-        }
-
-        /* استجابة للجوال */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.2rem; }
-            h2 { font-size: 1.8rem; }
-            .btn { padding: 0.8rem 1.8rem; font-size: 1rem; }
-            nav ul { gap: 1rem; }
-            nav ul li a { font-size: 0.9rem; }
-            section { padding: 3rem 0; }
-            #hero { clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%); }
-        }
-    </style>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
 </head>
+
 <body>
+<div id="root"></div>
 
-    <!-- ========================= -->
-    <!-- Header / Navigation -->
-    <!-- ========================= -->
-    <header>
-        <div class="container">
-            <nav>
-                <ul>
-                    <li><a href="#hero">الرئيسية</a></li>
-                    <li><a href="#problem">المشكلة</a></li>
-                    <li><a href="#cost">تكلفة النزيف</a></li>
-                    <li><a href="#solution">الحل</a></li>
-                    <li><a href="#method">آلية العمل</a></li>
-                    <li><a href="#about">من أنا</a></li>
-                    <li><a href="#contact">تواصل</a></li>
-                </ul>
-            </nav>
+<script type="text/babel" data-type="module" data-presets="react">
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+
+/* ══════════════════════════════════════════════════════════════
+   CONSTANTS
+   ══════════════════════════════════════════════════════════════ */
+
+const PHONE = '201095570140';
+const PHONE_DISPLAY = '+20 109 557 0140';
+
+const ACCENT = {
+  olive: '#6E7F4E',
+  terra: '#C05B3E',
+  slate: '#3F6484',
+  ochre: '#C99A3F'
+};
+
+const NAV = [
+  { id: 'blueprint' },
+  { id: 'engine' },
+  { id: 'cases' },
+  { id: 'diagnostics' }
+];
+
+/* ══════════════════════════════════════════════════════════════
+   BILINGUAL CONTENT DATA
+   ══════════════════════════════════════════════════════════════ */
+
+const NODES = [
+  {
+    id: 'agri',
+    code: 'SEC-01 / AGRI',
+    label: { en: 'PRECISION SMART-AGRICULTURE', ar: 'الزراعة الذكية الدقيقة' },
+    short: { en: 'Agriculture', ar: 'الزراعة' },
+    accent: ACCENT.olive,
+    x: 140, y: 160,
+    path: 'M380,330 Q250,272 140,160',
+    delay: '0s',
+    problems: [
+      {
+        id: 'a1',
+        t: { en: 'Water waste & uncontrolled over-irrigation', ar: 'هدر المياه والري الجائر غير المنضبط' },
+        sol: {
+          en: 'Zoned precision drip network with soil-moisture feedback that closes the valve before the plant asks.',
+          ar: 'شبكة ري بالتنقيط دقيقة ومقسمة لمناطق، مع تغذية راجعة من رطوبة التربة تغلق الصمام قبل أن يطلب النبات.'
+        },
+        metric: { en: '−42% water consumption', ar: '−42% في استهلاك المياه' }
+      },
+      {
+        id: 'a2',
+        t: { en: 'Yield loss from late stress detection', ar: 'فقدان المحصول بسبب تأخر اكتشاف الإجهاد' },
+        sol: {
+          en: 'Multispectral sensing feeding a weekly action map — problems surface days before they are visible.',
+          ar: 'استشعار متعدد الأطياف يغذّي خريطة عمل أسبوعية — تظهر المشكلة قبل أن تُرى بأيام.'
+        },
+        metric: { en: '+18% yield per hectare', ar: '+18% في المحصول لكل هكتار' }
+      },
+      {
+        id: 'a3',
+        t: { en: 'Manual irrigation & heavy labour dependency', ar: 'الري اليدوي والاعتماد الكبير على العمالة' },
+        sol: {
+          en: 'Solar-powered valve automation with a recycling loop and a single scheduling engine.',
+          ar: 'أتمتة الصمامات بالطاقة الشمسية مع حلقة إعادة تدوير ومحرك جدولة واحد.'
+        },
+        metric: { en: '−60% manual hours', ar: '−60% في ساعات العمل اليدوي' }
+      }
+    ]
+  },
+  {
+    id: 'mfg',
+    code: 'SEC-02 / MFG',
+    label: { en: 'AUTOMATED PRODUCTION', ar: 'الإنتاج الآلي' },
+    short: { en: 'Production', ar: 'الإنتاج' },
+    accent: ACCENT.terra,
+    x: 620, y: 160,
+    path: 'M380,330 Q510,272 620,160',
+    delay: '0.7s',
+    problems: [
+      {
+        id: 'm1',
+        t: { en: 'Production bottleneck & hidden queue time', ar: 'عنق زجاجة الإنتاج ووقت انتظار خفي' },
+        sol: {
+          en: 'Value-stream mapping, takt-time rebalancing and buffer placement that decouples the true constraint.',
+          ar: 'رسم خريطة تدفق القيمة، وإعادة موازنة زمن الإيقاع، ووضع المخازن الوسيطة لفصل القيد الحقيقي.'
+        },
+        metric: { en: '+35% throughput', ar: '+35% في الإنتاجية' }
+      },
+      {
+        id: 'm2',
+        t: { en: 'High operational & energy cost per unit', ar: 'ارتفاع تكلفة التشغيل والطاقة لكل وحدة' },
+        sol: {
+          en: 'Metered sub-systems, energy-loss audit and a closed-loop efficiency retrofit.',
+          ar: 'قياس الأنظمة الفرعية، وتدقيق فقد الطاقة، وتحديث كفاءة بحلقة مغلقة.'
+        },
+        metric: { en: '−25% waste / −22% energy', ar: '−25% هدر / −22% طاقة' }
+      },
+      {
+        id: 'm3',
+        t: { en: 'Unscheduled downtime on critical assets', ar: 'توقف غير مخطط للأصول الحرجة' },
+        sol: {
+          en: 'Condition-based maintenance triggers with a live downtime taxonomy and spares strategy.',
+          ar: 'محفزات صيانة قائمة على الحالة، مع تصنيف حي لأسباب التوقف واستراتيجية قطع غيار.'
+        },
+        metric: { en: '−45% unplanned stops', ar: '−45% في التوقفات غير المخططة' }
+      }
+    ]
+  },
+  {
+    id: 'log',
+    code: 'SEC-03 / LOG',
+    label: { en: 'LOGISTICS & DISTRIBUTION', ar: 'اللوجستيات والتوزيع' },
+    short: { en: 'Logistics', ar: 'اللوجستيات' },
+    accent: ACCENT.slate,
+    x: 380, y: 530,
+    path: 'M380,330 Q430,440 380,530',
+    delay: '1.4s',
+    problems: [
+      {
+        id: 'l1',
+        t: { en: 'Storage congestion & blocked dock face', ar: 'ازدحام التخزين وإغلاق رصيف التحميل' },
+        sol: {
+          en: 'ABC slotting plus re-drawn pick paths to cut travel distance and free the dock.',
+          ar: 'توزيع المواقع بمنهج ABC وإعادة رسم مسارات الالتقاط لتقليل مسافة الحركة وتحرير الرصيف.'
+        },
+        metric: { en: '−35% travel distance', ar: '−35% في مسافة الحركة' }
+      },
+      {
+        id: 'l2',
+        t: { en: 'Inventory delay & count inaccuracy', ar: 'تأخر الجرد وعدم دقة العدّ' },
+        sol: {
+          en: 'Cycle-count regime with live accuracy, and reorder logic tied to real consumption.',
+          ar: 'نظام جرد دوري بدقة لحظية، ومنطق إعادة طلب مرتبط بالاستهلاك الفعلي.'
+        },
+        metric: { en: '99% count accuracy', ar: '99% دقة في الجرد' }
+      },
+      {
+        id: 'l3',
+        t: { en: 'Fleet inefficiency & idle time', ar: 'ضعف كفاءة الأسطول ووقت التوقف' },
+        sol: {
+          en: 'Automated dispatch with route sequencing, telematics and exception alerting.',
+          ar: 'إرسال آلي مع ترتيب المسارات، وتتبع عن بُعد، وتنبيهات للاستثناءات.'
+        },
+        metric: { en: '+30% trips per day', ar: '+30% في الرحلات يومياً' }
+      }
+    ]
+  }
+];
+
+const SIM = {
+  factory: {
+    key: 'factory',
+    label: { en: 'I run a factory', ar: 'أدير مصنعاً' },
+    icon: '⚙',
+    accent: ACCENT.terra,
+    diagnosis: {
+      en: 'Your constraint is almost never the machines — it is the information latency between them. We map the value stream, expose the hidden queue times, and rebuild the flow around the true bottleneck.',
+      ar: 'القيد لديك ليس الآلات غالباً، بل تأخّر المعلومات بينها. نرسم تدفق القيمة، ونكشف أوقات الانتظار الخفية، ونعيد بناء التدفق حول العنق الحقيقي.'
+    },
+    challenges: [
+      {
+        id: 'bottleneck',
+        label: { en: 'Production bottleneck', ar: 'عنق زجاجة الإنتاج' },
+        line: {
+          en: 'Line balancing against takt time, with buffer placement engineered to decouple the constraint from the rest of the plant.',
+          ar: 'موازنة الخط وفق زمن الإيقاع، مع هندسة مواضع المخازن الوسيطة لفصل القيد عن بقية المصنع.'
+        },
+        kpis: [
+          { l: { en: 'Throughput', ar: 'الإنتاجية' }, v: '+28%', w: 80 },
+          { l: { en: 'WIP', ar: 'العمل تحت التنفيذ' }, v: '−31%', w: 62 },
+          { l: { en: 'OEE', ar: 'كفاءة المعدات' }, v: '+15%', w: 55 }
+        ]
+      },
+      {
+        id: 'cost',
+        label: { en: 'High operational cost', ar: 'ارتفاع تكلفة التشغيل' },
+        line: {
+          en: 'Energy and material-loss audit, then a metered efficiency retrofit across the highest-consuming sub-systems.',
+          ar: 'تدقيق الطاقة والفاقد المادي، ثم تحديث كفاءة بقياس مباشر على أكثر الأنظمة الفرعية استهلاكاً.'
+        },
+        kpis: [
+          { l: { en: 'Energy', ar: 'الطاقة' }, v: '−22%', w: 66 },
+          { l: { en: 'Unit cost', ar: 'تكلفة الوحدة' }, v: '−18%', w: 58 },
+          { l: { en: 'Margin', ar: 'الهامش' }, v: '+12%', w: 48 }
+        ]
+      },
+      {
+        id: 'downtime',
+        label: { en: 'Unscheduled downtime', ar: 'توقف غير مخطط' },
+        line: {
+          en: 'Condition-based maintenance triggers on critical assets, wrapped in a live downtime taxonomy.',
+          ar: 'محفزات صيانة قائمة على الحالة للأصول الحرجة، داخل تصنيف حي لأسباب التوقف.'
+        },
+        kpis: [
+          { l: { en: 'Unplanned stops', ar: 'التوقفات غير المخططة' }, v: '−45%', w: 84 },
+          { l: { en: 'MTBF', ar: 'متوسط الزمن بين الأعطال' }, v: '+34%', w: 72 },
+          { l: { en: 'Spares cost', ar: 'تكلفة قطع الغيار' }, v: '−20%', w: 52 }
+        ]
+      },
+      {
+        id: 'visibility',
+        label: { en: 'No operational visibility', ar: 'غياب الرؤية التشغيلية' },
+        line: {
+          en: 'One data spine across production, maintenance and inventory, surfaced on a single operations dashboard.',
+          ar: 'عمود بيانات واحد يربط الإنتاج والصيانة والمخزون، ويُعرض على لوحة تشغيل واحدة.'
+        },
+        kpis: [
+          { l: { en: 'Visibility', ar: 'الرؤية' }, v: '100%', w: 100 },
+          { l: { en: 'Reporting time', ar: 'زمن التقارير' }, v: '−60%', w: 70 },
+          { l: { en: 'Decision speed', ar: 'سرعة القرار' }, v: '+22%', w: 60 }
+        ]
+      }
+    ]
+  },
+  farm: {
+    key: 'farm',
+    label: { en: 'I manage farm operations', ar: 'أدير عمليات زراعية' },
+    icon: '❋',
+    accent: ACCENT.olive,
+    diagnosis: {
+      en: 'Farms lose money in the gaps — between the sensor, the valve and the schedule. We treat the field as a controlled system: measure it, automate it, recycle it.',
+      ar: 'تخسر المزارع في الفجوات: بين المستشعر والصمام والجدول. نتعامل مع الحقل كمنظومة مضبوطة: نقيسها، ونؤتمتها، ونعيد تدويرها.'
+    },
+    challenges: [
+      {
+        id: 'water',
+        label: { en: 'Water waste', ar: 'هدر المياه' },
+        line: {
+          en: 'Precision drip zoning with soil-moisture feedback that closes the valve before the plant asks for it.',
+          ar: 'تقسيم دقيق لمناطق الري بالتنقيط مع تغذية راجعة من رطوبة التربة تغلق الصمام قبل أن يطلبه النبات.'
+        },
+        kpis: [
+          { l: { en: 'Water use', ar: 'استهلاك المياه' }, v: '−42%', w: 84 },
+          { l: { en: 'Pumping energy', ar: 'طاقة الضخ' }, v: '−30%', w: 64 },
+          { l: { en: 'Yield', ar: 'المحصول' }, v: '+16%', w: 56 }
+        ]
+      },
+      {
+        id: 'yield',
+        label: { en: 'Yield loss', ar: 'فقدان المحصول' },
+        line: {
+          en: 'Multispectral early-stress detection converted into a weekly, field-level action map.',
+          ar: 'اكتشاف مبكر للإجهاد بالأطياف المتعددة، يتحول إلى خريطة عمل أسبوعية على مستوى الحقل.'
+        },
+        kpis: [
+          { l: { en: 'Yield', ar: 'المحصول' }, v: '+18%', w: 72 },
+          { l: { en: 'Crop loss', ar: 'فقد المحصول' }, v: '−25%', w: 66 },
+          { l: { en: 'Detection speed', ar: 'سرعة الاكتشاف' }, v: '+40%', w: 78 }
+        ]
+      },
+      {
+        id: 'labour',
+        label: { en: 'Manual labour load', ar: 'عبء العمالة اليدوية' },
+        line: {
+          en: 'Solar-powered valve automation and a single irrigation scheduling engine across all plots.',
+          ar: 'أتمتة صمامات بالطاقة الشمسية ومحرك جدولة ري واحد لكل القطع.'
+        },
+        kpis: [
+          { l: { en: 'Manual hours', ar: 'الساعات اليدوية' }, v: '−60%', w: 88 },
+          { l: { en: 'Operating cost', ar: 'تكلفة التشغيل' }, v: '−28%', w: 62 },
+          { l: { en: 'Coverage', ar: 'التغطية' }, v: '24/7', w: 100 }
+        ]
+      },
+      {
+        id: 'data',
+        label: { en: 'No field data', ar: 'غياب بيانات الحقل' },
+        line: {
+          en: 'A telemetry backbone — soil, climate, flow — feeding one agronomic dashboard you actually read.',
+          ar: 'عمود تليمتري — تربة ومناخ وتدفق — يغذي لوحة زراعية واحدة تقرأها فعلاً.'
+        },
+        kpis: [
+          { l: { en: 'Plot visibility', ar: 'رؤية القطع' }, v: '100%', w: 100 },
+          { l: { en: 'Input waste', ar: 'هدر المدخلات' }, v: '−35%', w: 70 },
+          { l: { en: 'Forecast accuracy', ar: 'دقة التوقع' }, v: '+20%', w: 58 }
+        ]
+      }
+    ]
+  },
+  warehouse: {
+    key: 'warehouse',
+    label: { en: 'I have warehouse bottlenecks', ar: 'لديّ اختناقات في المخزن' },
+    icon: '▦',
+    accent: ACCENT.slate,
+    diagnosis: {
+      en: 'Congestion is a geometry problem wearing an operations costume. We re-draw the layout first, then let the dispatch logic do the rest.',
+      ar: 'الازدحام مشكلة هندسة مكانية تتنكّر في زي تشغيلي. نعيد رسم التخطيط أولاً، ثم ندع منطق الإرسال يفعل الباقي.'
+    },
+    challenges: [
+      {
+        id: 'congestion',
+        label: { en: 'Storage congestion', ar: 'ازدحام التخزين' },
+        line: {
+          en: 'ABC slotting and re-drawn pick paths that cut travel distance and release the dock face.',
+          ar: 'توزيع مواقع بمنهج ABC وإعادة رسم مسارات الالتقاط لتقليل مسافة الحركة وتحرير رصيف التحميل.'
+        },
+        kpis: [
+          { l: { en: 'Travel distance', ar: 'مسافة الحركة' }, v: '−35%', w: 76 },
+          { l: { en: 'Picks / hour', ar: 'الالتقاطات/ساعة' }, v: '+27%', w: 66 },
+          { l: { en: 'Dock queue', ar: 'طابور الرصيف' }, v: '−40%', w: 80 }
+        ]
+      },
+      {
+        id: 'inventory',
+        label: { en: 'Inventory delay', ar: 'تأخر المخزون' },
+        line: {
+          en: 'A cycle-count regime with live accuracy, plus reorder logic tied to real consumption.',
+          ar: 'نظام جرد دوري بدقة لحظية، مع منطق إعادة طلب مرتبط بالاستهلاك الفعلي.'
+        },
+        kpis: [
+          { l: { en: 'Delay', ar: 'التأخر' }, v: '−25%', w: 60 },
+          { l: { en: 'Count accuracy', ar: 'دقة الجرد' }, v: '99%', w: 96 },
+          { l: { en: 'Holding cost', ar: 'تكلفة التخزين' }, v: '−18%', w: 52 }
+        ]
+      },
+      {
+        id: 'fleet',
+        label: { en: 'Fleet inefficiency', ar: 'ضعف كفاءة الأسطول' },
+        line: {
+          en: 'Automated dispatch with route sequencing, telematics and idle-time alerting.',
+          ar: 'إرسال آلي مع ترتيب المسارات، وتتبع عن بُعد، وتنبيهات لوقت التوقف.'
+        },
+        kpis: [
+          { l: { en: 'Fuel', ar: 'الوقود' }, v: '−22%', w: 62 },
+          { l: { en: 'Trips / day', ar: 'الرحلات/يوم' }, v: '+30%', w: 72 },
+          { l: { en: 'Idle time', ar: 'وقت التوقف' }, v: '−35%', w: 78 }
+        ]
+      },
+      {
+        id: 'visibility',
+        label: { en: 'No inventory visibility', ar: 'غياب رؤية المخزون' },
+        line: {
+          en: 'A warehouse control tower: inventory, movements and exceptions on one screen.',
+          ar: 'برج تحكم للمخزن: المخزون والحركات والاستثناءات على شاشة واحدة.'
+        },
+        kpis: [
+          { l: { en: 'Visibility', ar: 'الرؤية' }, v: '100%', w: 100 },
+          { l: { en: 'Search time', ar: 'زمن البحث' }, v: '−50%', w: 74 },
+          { l: { en: 'On-time', ar: 'الالتزام بالمواعيد' }, v: '+24%', w: 64 }
+        ]
+      }
+    ]
+  },
+  bim: {
+    key: 'bim',
+    label: { en: 'I need BIM / Documentation', ar: 'أحتاج نمذجة BIM / التوثيق' },
+    icon: '◈',
+    accent: ACCENT.ochre,
+    diagnosis: {
+      en: 'Documentation is a system, not a deliverable. We build the federated model — and the discipline that keeps it true through handover.',
+      ar: 'التوثيق منظومة لا مُخرَج. نبني النموذج الموحّد، والانضباط الذي يبقيه صحيحاً حتى التسليم.'
+    },
+    challenges: [
+      {
+        id: 'clash',
+        label: { en: 'Clashes & rework', ar: 'التعارضات وإعادة العمل' },
+        line: {
+          en: 'A clash-detection matrix with federated model governance, run before a single cut is made on site.',
+          ar: 'مصفوفة كشف تعارضات مع حوكمة للنموذج الموحّد، تُشغَّل قبل أي قطع على الموقع.'
+        },
+        kpis: [
+          { l: { en: 'Rework', ar: 'إعادة العمل' }, v: '−70%', w: 90 },
+          { l: { en: 'RFIs', ar: 'طلبات الاستيضاح' }, v: '−30%', w: 64 },
+          { l: { en: 'Unplanned clashes', ar: 'تعارضات غير مخططة' }, v: '0', w: 100 }
+        ]
+      },
+      {
+        id: 'docs',
+        label: { en: 'Documentation', ar: 'التوثيق' },
+        line: {
+          en: 'Photogrammetry and measured survey fused into a parametric as-built record of the asset.',
+          ar: 'التصوير المساحي والرفع المقاس مدمجان في سجل رقمي بارامتري مطابق للواقع.'
+        },
+        kpis: [
+          { l: { en: 'Record accuracy', ar: 'دقة السجل' }, v: '100%', w: 100 },
+          { l: { en: 'Survey time', ar: 'زمن الرفع' }, v: '−45%', w: 72 },
+          { l: { en: 'Asset value', ar: 'قيمة الأصل' }, v: 'Documented', w: 84 }
+        ]
+      },
+      {
+        id: 'coordination',
+        label: { en: 'Discipline coordination', ar: 'تنسيق التخصصات' },
+        line: {
+          en: 'Coordination workshops run directly on a shared model with a single source of truth.',
+          ar: 'ورش تنسيق تُدار مباشرة على نموذج مشترك بمصدر حقيقة واحد.'
+        },
+        kpis: [
+          { l: { en: 'Coordination time', ar: 'زمن التنسيق' }, v: '−35%', w: 74 },
+          { l: { en: 'Design certainty', ar: 'يقين التصميم' }, v: '+28%', w: 68 },
+          { l: { en: 'Change orders', ar: 'أوامر التغيير' }, v: '−20%', w: 54 }
+        ]
+      },
+      {
+        id: 'handover',
+        label: { en: 'Handover readiness', ar: 'جاهزية التسليم' },
+        line: {
+          en: 'An as-built digital twin and structured asset register handed over ready for operations.',
+          ar: 'توأم رقمي مطابق للواقع وسجل أصول منظّم يُسلَّمان جاهزين للتشغيل.'
+        },
+        kpis: [
+          { l: { en: 'Asset traceability', ar: 'تتبّع الأصول' }, v: '100%', w: 100 },
+          { l: { en: 'Handover time', ar: 'زمن التسليم' }, v: '−40%', w: 76 },
+          { l: { en: 'O&M readiness', ar: 'جاهزية التشغيل والصيانة' }, v: '+30%', w: 70 }
+        ]
+      }
+    ]
+  }
+};
+
+const CASES = [
+  {
+    id: 'c1',
+    tag: { en: 'SEC-01 / AGRICULTURE', ar: 'SEC-01 / الزراعة' },
+    accent: ACCENT.olive,
+    title: { en: 'Agricultural Estate — Water & Yield Reset', ar: 'مزرعة كبيرة — إعادة ضبط المياه والمحصول' },
+    problem: {
+      en: '420 hectares under flood irrigation with no measurement layer, three-times labour cost and a falling yield curve.',
+      ar: '٤٢٠ هكتاراً تحت ري بالغمر بلا طبقة قياس، وتكلفة عمالة ثلاثية، ومنحنى محصول هابط.'
+    },
+    solution: {
+      en: ['Zoned precision drip with soil-moisture feedback', 'Solar-powered pumping + water recycling loop', 'Centralised irrigation scheduling engine'],
+      ar: ['ري بالتنقيط دقيق ومقسم لمناطق مع تغذية راجعة من رطوبة التربة', 'ضخ بالطاقة الشمسية + حلقة إعادة تدوير المياه', 'محرك جدولة ري مركزي']
+    },
+    kpis: [
+      { v: '−42%', l: { en: 'Water use', ar: 'استهلاك المياه' } },
+      { v: '+18%', l: { en: 'Yield', ar: 'المحصول' } },
+      { v: '−60%', l: { en: 'Manual hours', ar: 'الساعات اليدوية' } }
+    ]
+  },
+  {
+    id: 'c2',
+    tag: { en: 'SEC-02 / PRODUCTION', ar: 'SEC-02 / الإنتاج' },
+    accent: ACCENT.terra,
+    title: { en: 'Precast Plant — Flow Rebuild', ar: 'مصنع خرسانة مسبقة الصب — إعادة بناء التدفق' },
+    problem: {
+      en: 'Six-week lead time, a casting bay acting as a black hole, and 19% unplanned downtime with no data behind it.',
+      ar: 'زمن تسليم ستة أسابيع، وقاعة صب تبتلع كل شيء، و19% توقف غير مخطط بلا بيانات تفسّره.'
+    },
+    solution: {
+      en: ['Takt-time rebalancing across the casting line', 'Condition-based maintenance on critical assets', 'Sub-metered energy dashboard per line'],
+      ar: ['إعادة موازنة الخط وفق زمن الإيقاع', 'صيانة قائمة على الحالة للأصول الحرجة', 'لوحة طاقة بقياس فرعي لكل خط']
+    },
+    kpis: [
+      { v: '+35%', l: { en: 'Efficiency', ar: 'الكفاءة' } },
+      { v: '−25%', l: { en: 'Waste', ar: 'الهدر' } },
+      { v: '100%', l: { en: 'Visibility', ar: 'الرؤية' } }
+    ]
+  },
+  {
+    id: 'c3',
+    tag: { en: 'SEC-03 / LOGISTICS', ar: 'SEC-03 / اللوجستيات' },
+    accent: ACCENT.slate,
+    title: { en: 'Distribution Hub — Congestion Cure', ar: 'مركز توزيع — علاج الازدحام' },
+    problem: {
+      en: 'Dock congestion every morning peak, 12% inventory error rate and a fleet idle 34% of the working day.',
+      ar: 'ازدحام على الرصيف في ذروة كل صباح، ونسبة خطأ 12% في المخزون، وأسطول متوقف 34% من يوم العمل.'
+    },
+    solution: {
+      en: ['ABC slotting and re-drawn pick routes', 'Automated dispatch with route sequencing', 'Control-tower dashboard for exceptions'],
+      ar: ['توزيع مواقع بمنهج ABC وإعادة رسم مسارات الالتقاط', 'إرسال آلي مع ترتيب المسارات', 'لوحة برج تحكم للاستثناءات']
+    },
+    kpis: [
+      { v: '−35%', l: { en: 'Delay', ar: 'التأخر' } },
+      { v: '−25%', l: { en: 'Holding cost', ar: 'تكلفة التخزين' } },
+      { v: '100%', l: { en: 'Traceability', ar: 'التتبّع' } }
+    ]
+  }
+];
+
+const EXPERTISE = {
+  en: ['BIM Coordination', 'Documentation', 'Infrastructure & Systems Integration', 'Operations Optimization', 'Automation & Controls', 'Value-Stream Engineering'],
+  ar: ['تنسيق BIM', 'التوثيق', 'تكامل البنية التحتية والأنظمة', 'تحسين العمليات', 'الأتمتة والتحكم', 'هندسة تدفق القيمة']
+};
+
+const SECTOR_KEYS = ['factory', 'farm', 'warehouse', 'bim'];
+
+/* ══════════════════════════════════════════════════════════════
+   UI TRANSLATIONS
+   ══════════════════════════════════════════════════════════════ */
+
+const T = {
+  en: {
+    meta: { title: 'Khaled Abdullatif — Integrated Project & Operations Solutions' },
+    lang: { label: 'Language selector', switchToAr: 'Switch to Arabic', switchToEn: 'Switch to English' },
+    nav: { blueprint: 'The Blueprint', engine: 'Interactive Solution Engine', cases: 'Case Studies', diagnostics: 'Get a Diagnostics' },
+    header: { menuOpen: 'CLOSE', menuClosed: 'INDEX', brand: 'KHALED ABDULLATIF', brandSub: 'INTEGRATED PROJECT & OPERATIONS SOLUTIONS' },
+    hero: {
+      num: '00',
+      eyebrow: 'THE LIVING BLUEPRINT',
+      title1: 'I draw the system.',
+      title2: 'Then I make it',
+      titleHighlight: 'run',
+      desc: 'Khaled Abdullatif — integrated project & operations solutions across automated production, logistics & distribution, and precision smart-agriculture / BIM systems. Every engagement starts as a sketch and ends as a measured number.',
+      cta1: 'RUN THE SOLUTION ENGINE',
+      cta2: 'BOOK A DIAGNOSIS',
+      titleBlock: {
+        drawnBy: 'DRAWN BY', drawnByValue: 'K. ABDULLATIF',
+        discipline: 'DISCIPLINE', disciplineValue: 'INTEGRATED OPS',
+        scale: 'SCALE', scaleValue: '1 : 200',
+        sheet: 'SHEET', sheetValue: '01 / 01',
+        status: 'STATUS', statusValue: 'ACCEPTING PROJECTS'
+      }
+    },
+    blueprint: {
+      hoverHint: '◈ HOVER TO PREVIEW · CLICK TO PIN A SECTOR',
+      stats: '3 SECTORS · 9 FAILURE MODES · 9 SOLUTIONS',
+      aria: 'Interactive system blueprint',
+      core1: 'INTEGRATION', core2: 'CORE', hub: '◆ HUB',
+      fig: 'FIG. 01 — INTEGRATED SYSTEM MAP',
+      scale: 'SCALE 1:200 / REV 04',
+      grid: 'GRID A–A / SHEET 01',
+      diagnostic: 'SYSTEM DIAGNOSTIC',
+      standby: 'STANDBY',
+      resolved: 'RESOLVED',
+      close: 'CLOSE',
+      open: 'OPEN →',
+      detected: 'DETECTED ISSUES',
+      optimised: '◆ SYSTEM OPTIMISED',
+      solution: 'INTEGRATED SOLUTION',
+      resolve: 'RESOLVE',
+      undo: 'UNDO',
+      allResolved: 'All three failures resolved — this sector now runs as a closed loop feeding the Integration Core.',
+      emptyTitle: 'Hover a node on the blueprint.',
+      emptyDesc: 'Each sector hides a set of operational failures. Click a node, then resolve the problems one by one to reveal the integrated solution beneath.'
+    },
+    engine: {
+      num: '01',
+      title: 'INTERACTIVE SOLUTION ENGINE',
+      sub: 'Two questions. Then a real strategic read on your operation — no form, no fluff.',
+      step1: 'STEP 01', step1Label: 'CONTEXT',
+      step1Q: 'What is your biggest operational headache today?',
+      step2: 'STEP 02', step2Label: 'SYMPTOM',
+      step2Q: 'Narrow it down — what actually hurts, day to day?',
+      reset: '↺ RESET SIMULATION',
+      stepX: 'STEP', stepOf: '/ 3',
+      readout: 'ENGINEERING READOUT',
+      live: 'LIVE', idle: 'IDLE',
+      idleText: 'Select your context and your symptom.',
+      idleText2: 'The readout compiles as you choose.',
+      intervention: 'PROPOSED INTERVENTION',
+      benefits: 'ESTIMATED WORKFLOW BENEFITS',
+      cta: 'REQUEST A CUSTOM BLUEPRINT EVALUATION →'
+    },
+    cases: {
+      num: '02',
+      title: 'FROM PLANNING TO PERFORMANCE',
+      sub: 'Three micro case studies. Flip each card to see what changed — and by how much.',
+      problem: 'THE PROBLEM',
+      tapFlip: 'TAP TO FLIP →',
+      solution: 'SOLUTION APPLIED',
+      impact: 'MEASURED IMPACT',
+      expertise: 'CORE EXPERTISE'
+    },
+    contact: {
+      num: '03',
+      title: 'BOOK AN OPERATIONAL DIAGNOSIS',
+      sub: "Write it the way you'd say it. The brief compiles itself and goes straight to WhatsApp.",
+      intake: 'INTAKE BRIEF',
+      formIntro1: "Hi, I'm ",
+      formIntro2: ', looking to optimize my ',
+      formIntro3: ' in ',
+      formIntro4: '. My biggest hurdle is ',
+      formIntro5: ". Let's discuss.",
+      placeholderName: 'your name',
+      placeholderLocation: 'location',
+      placeholderChallenge: 'the challenge',
+      sectorOptions: {
+        factory: 'factory operations',
+        farm: 'farm operations',
+        warehouse: 'warehouse & distribution',
+        bim: 'BIM / documentation'
+      },
+      preview: 'TRANSMISSION PREVIEW',
+      copy: 'COPY',
+      copied: '✓ COPIED',
+      sendWhatsApp: 'SEND VIA WHATSAPP',
+      call: 'CALL +20 109 557 0140',
+      downloadCard: '⤓ DOWNLOAD BUSINESS CARD',
+      directLine: 'DIRECT LINE',
+      responseNote: 'WHATSAPP & VOICE · RESPONSE WITHIN 24H',
+      next: 'WHAT HAPPENS NEXT',
+      nextSteps: [
+        'A 30-minute diagnostic call — your process, mapped out loud.',
+        'A one-page system sketch: constraints, quick wins, dependencies.',
+        'A scoped proposal with measurable targets before any work starts.'
+      ],
+      messageTemplate: (name, sector, loc, challenge) =>
+        `Hi, I'm ${name || '[your name]'}, looking to optimize my ${sector} in ${loc || '[location]'}. My biggest hurdle is ${challenge || '[biggest hurdle]'}. Let's discuss.`
+    },
+    footer: {
+      drawnBy: 'DRAWN BY', drawnByValue: 'KHALED ABDULLATIF',
+      discipline: 'DISCIPLINE', disciplineValue: 'INTEGRATED PROJECT & OPS',
+      sheet: 'SHEET', sheetValue: '01 / 01',
+      rev: 'REV', revValue: '04 — 2025',
+      line: 'Every operation is a drawing waiting to be corrected.',
+      rights: '© {year} KHALED ABDULLATIF · ALL SHEETS RESERVED'
+    },
+    vcard: {
+      title: 'Integrated Project & Operations Solutions',
+      note: 'Automated Production | Logistics & Distribution | Precision Smart-Agriculture | BIM & Documentation'
+    }
+  },
+  ar: {
+    meta: { title: 'خالد عبد اللطيف — حلول مشروعات وتشغيل متكاملة' },
+    lang: { label: 'اختيار اللغة', switchToAr: 'التبديل إلى العربية', switchToEn: 'التبديل إلى الإنجليزية' },
+    nav: { blueprint: 'المخطط', engine: 'محرك الحلول', cases: 'دراسات حالة', diagnostics: 'التشخيص' },
+    header: { menuOpen: 'إغلاق', menuClosed: 'الفهرس', brand: 'KHALED ABDULLATIF', brandSub: 'حلول مشروعات وتشغيل متكاملة' },
+    hero: {
+      num: '00',
+      eyebrow: 'المخطط الحي',
+      title1: 'أرسم المنظومة.',
+      title2: 'ثم أجعلها',
+      titleHighlight: 'تعمل',
+      desc: 'خالد عبد اللطيف — حلول مشروعات وتشغيل متكاملة عبر الإنتاج الآلي، واللوجستيات والتوزيع، والزراعة الذكية الدقيقة، وأنظمة BIM. كل عمل يبدأ كرسمة وينتهي كرقم مقاس.',
+      cta1: 'شغّل محرك الحلول',
+      cta2: 'احجز تشخيصاً',
+      titleBlock: {
+        drawnBy: 'رُسمت بواسطة', drawnByValue: 'خالد عبد اللطيف',
+        discipline: 'التخصص', disciplineValue: 'عمليات متكاملة',
+        scale: 'المقياس', scaleValue: '1 : 200',
+        sheet: 'الورقة', sheetValue: '01 / 01',
+        status: 'الحالة', statusValue: 'نقبل مشاريع'
+      }
+    },
+    blueprint: {
+      hoverHint: '◈ مرّر للمعاينة · اضغط لتثبيت قطاع',
+      stats: '3 قطاعات · 9 أنماط فشل · 9 حلول',
+      aria: 'مخطط تفاعلي للمنظومة',
+      core1: 'نواة', core2: 'التكامل', hub: '◆ المركز',
+      fig: 'شكل 01 — خريطة المنظومة المتكاملة',
+      scale: 'مقياس 1:200 / مراجعة 04',
+      grid: 'شبكة A–A / ورقة 01',
+      diagnostic: 'تشخيص المنظومة',
+      standby: 'في الانتظار',
+      resolved: 'تم حلها',
+      close: 'إغلاق',
+      open: 'افتح →',
+      detected: 'المشكلات المكتشفة',
+      optimised: '◆ المنظومة مُحسَّنة',
+      solution: 'الحل المتكامل',
+      resolve: 'حلّ',
+      undo: 'تراجع',
+      allResolved: 'حُلّت المشكلات الثلاث — يعمل هذا القطاع الآن كحلقة مغلقة تغذّي نواة التكامل.',
+      emptyTitle: 'مرّر على عقدة في المخطط.',
+      emptyDesc: 'كل قطاع يخفي مجموعة من الأعطال التشغيلية. اضغط على عقدة، ثم حُلّ المشكلات واحدة تلو الأخرى لتكشف الحل المتكامل تحتها.'
+    },
+    engine: {
+      num: '01',
+      title: 'محرك الحلول التفاعلي',
+      sub: 'سؤالان. ثم قراءة استراتيجية حقيقية لعمليتك — بلا نماذج ولا حشو.',
+      step1: 'الخطوة 01', step1Label: 'السياق',
+      step1Q: 'ما أكبر صداع تشغيلي لديك اليوم؟',
+      step2: 'الخطوة 02', step2Label: 'العَرَض',
+      step2Q: 'ضيِّق النطاق — ما الذي يؤلم فعلاً يوماً بعد يوم؟',
+      reset: '↺ إعادة المحاكاة',
+      stepX: 'خطوة', stepOf: '/ 3',
+      readout: 'قراءة هندسية',
+      live: 'مباشر', idle: 'خامل',
+      idleText: 'اختر سياقك وعَرَضك.',
+      idleText2: 'تُجمَّع القراءة أثناء اختيارك.',
+      intervention: 'التدخل المقترح',
+      benefits: 'فوائد التدفق المقدَّرة',
+      cta: 'اطلب تقييماً مخصصاً للمخطط →'
+    },
+    cases: {
+      num: '02',
+      title: 'من التخطيط إلى الأداء',
+      sub: 'ثلاث دراسات حالة مصغّرة. اقلب كل بطاقة لترى ما تغيّر — وبأي مقدار.',
+      problem: 'المشكلة',
+      tapFlip: 'اضغط للقلب →',
+      solution: 'الحل المطبَّق',
+      impact: 'الأثر المقاس',
+      expertise: 'الخبرات الأساسية'
+    },
+    contact: {
+      num: '03',
+      title: 'احجز تشخيصاً تشغيلياً',
+      sub: 'اكتبها كما تقولها. يتجمّع الملخص وحده ويذهب مباشرة إلى واتساب.',
+      intake: 'موجز الاستقبال',
+      formIntro1: 'مرحباً، أنا ',
+      formIntro2: '، وأبحث عن تحسين ',
+      formIntro3: ' في ',
+      formIntro4: '. أكبر عقبة لديّ هي ',
+      formIntro5: '. لنتحدث.',
+      placeholderName: 'اسمك',
+      placeholderLocation: 'الموقع',
+      placeholderChallenge: 'التحدي',
+      sectorOptions: {
+        factory: 'عمليات المصنع',
+        farm: 'العمليات الزراعية',
+        warehouse: 'المخازن والتوزيع',
+        bim: 'نمذجة BIM / التوثيق'
+      },
+      preview: 'معاينة الإرسال',
+      copy: 'نسخ',
+      copied: '✓ تم النسخ',
+      sendWhatsApp: 'أرسل عبر واتساب',
+      call: 'اتصل ‎+20 109 557 0140',
+      downloadCard: '⤓ تنزيل بطاقة العمل',
+      directLine: 'الخط المباشر',
+      responseNote: 'واتساب وصوت · رد خلال 24 ساعة',
+      next: 'ما الذي يحدث بعد ذلك',
+      nextSteps: [
+        'مكالمة تشخيص 30 دقيقة — نرسم عمليتك بصوت عالٍ.',
+        'رسم منظومة من صفحة واحدة: القيود، المكاسب السريعة، التبعيات.',
+        'عرض محدود النطاق بأهداف قابلة للقياس قبل بدء أي عمل.'
+      ],
+      messageTemplate: (name, sector, loc, challenge) =>
+        `مرحباً، أنا ${name || '[اسمك]'}، وأبحث عن تحسين ${sector} في ${loc || '[الموقع]'}. أكبر عقبة لديّ هي ${challenge || '[التحدي]'}. لنتحدث.`
+    },
+    footer: {
+      drawnBy: 'رُسمت بواسطة', drawnByValue: 'خالد عبد اللطيف',
+      discipline: 'التخصص', disciplineValue: 'مشروعات وتشغيل متكاملة',
+      sheet: 'الورقة', sheetValue: '01 / 01',
+      rev: 'المراجعة', revValue: '04 — 2025',
+      line: 'كل عملية رسم ينتظر التصحيح.',
+      rights: '© {year} خالد عبد اللطيف · جميع الأوراق محفوظة'
+    },
+    vcard: {
+      title: 'حلول مشروعات وتشغيل متكاملة',
+      note: 'الإنتاج الآلي | اللوجستيات والتوزيع | الزراعة الذكية الدقيقة | نمذجة BIM / التوثيق'
+    }
+  }
+};
+
+/* ══════════════════════════════════════════════════════════════
+   SMALL BUILDING BLOCKS
+   ══════════════════════════════════════════════════════════════ */
+
+const Grain = () => <div className="grain pointer-events-none fixed inset-0 z-[2]" aria-hidden="true" />;
+
+const ScrollProgress = ({ lang }) => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  return (
+    <motion.div
+      style={{ scaleX, transformOrigin: lang === 'ar' ? 'right' : 'left' }}
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-terra"
+    />
+  );
+};
+
+const Ticks = ({ color = 'border-ink/30' }) => (
+  <>
+    <span className={`pointer-events-none absolute -left-px -top-px h-2.5 w-2.5 border-l border-t ${color}`} />
+    <span className={`pointer-events-none absolute -right-px -top-px h-2.5 w-2.5 border-r border-t ${color}`} />
+    <span className={`pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-b border-l ${color}`} />
+    <span className={`pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r ${color}`} />
+  </>
+);
+
+const Panel = ({ className = '', children, ticks = true }) => (
+  <div className={`relative border border-ink/15 bg-white/45 ${className}`}>
+    {ticks && <Ticks />}
+    {children}
+  </div>
+);
+
+const SectionLabel = ({ num, title, sub }) => (
+  <div className="mb-8">
+    <div className="flex items-center gap-3">
+      <span className="font-tech text-[10px] tracking-[0.4em] text-terra">{num}</span>
+      <span className="h-px w-10 bg-ink/25" />
+      <span className="font-tech text-[10px] tracking-[0.4em] text-ink/70">{title}</span>
+    </div>
+    {sub && <p className="mt-4 max-w-2xl font-hand text-[15px] leading-relaxed text-ink2">{sub}</p>}
+  </div>
+);
+
+/* ══════════════════════════════════════════════════════════════
+   LANGUAGE TOGGLE — blueprint-stamp aesthetic
+   ══════════════════════════════════════════════════════════════ */
+
+function LangToggle({ lang, setLang, t }) {
+  return (
+    <div
+      className="flex items-center border border-ink/25 bg-paper/70 font-tech text-[9px] shadow-[0_2px_0_rgba(36,48,56,0.06)]"
+      role="group"
+      aria-label={t.lang.label}
+    >
+      <button
+        onClick={() => setLang('en')}
+        aria-pressed={lang === 'en'}
+        title={t.lang.switchToEn}
+        className={`px-2.5 py-1.5 transition-all duration-200 ${
+          lang === 'en' ? 'bg-ink text-paper' : 'text-ink2 hover:text-ink'
+        }`}
+      >
+        EN
+      </button>
+      <span className="h-3.5 w-px bg-ink/20" />
+      <button
+        onClick={() => setLang('ar')}
+        aria-pressed={lang === 'ar'}
+        title={t.lang.switchToAr}
+        className={`px-2.5 py-1.5 font-head text-[11px] transition-all duration-200 ${
+          lang === 'ar' ? 'bg-ink text-paper' : 'text-ink2 hover:text-ink'
+        }`}
+      >
+        ع
+      </button>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════════════════════════════ */
+
+function Header({ lang, setLang, t }) {
+  const [open, setOpen] = useState(false);
+  const go = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setOpen(false);
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-ink/12 bg-paper/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <button onClick={() => go('blueprint')} className="flex items-center gap-3 text-start sm:gap-4">
+          <span className="grid h-9 w-9 shrink-0 place-items-center border border-ink/30 font-tech text-[10px] tracking-[0.15em] text-ink transition-colors hover:border-terra hover:text-terra">
+            KA
+          </span>
+          <span className="leading-tight">
+            <span className="block font-head text-[13px] font-semibold tracking-[0.18em] text-ink sm:text-[16px]">
+              {t.header.brand}
+            </span>
+            <span className="block font-tech text-[7.5px] tracking-[0.24em] text-ink2/75 sm:text-[9px]">
+              {t.header.brandSub}
+            </span>
+          </span>
+        </button>
+
+        <nav className="hidden items-center lg:flex">
+          {NAV.map((n) => (
+            <button
+              key={n.id}
+              onClick={() => go(n.id)}
+              className="group relative px-3 py-2 font-tech text-[10px] uppercase tracking-[0.18em] text-ink2 transition-colors hover:text-ink"
+            >
+              <span className="text-terra/70">[</span>
+              <span className="mx-1">{t.nav[n.id]}</span>
+              <span className="text-terra/70">]</span>
+              <span
+                className={`absolute bottom-0 inset-x-3 h-px scale-x-0 bg-terra transition-transform duration-300 group-hover:scale-x-100 ${
+                  lang === 'ar' ? 'origin-right' : 'origin-left'
+                }`}
+              />
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LangToggle lang={lang} setLang={setLang} t={t} />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="flex items-center gap-2 border border-ink/25 px-3 py-1.5 font-tech text-[9px] tracking-[0.25em] text-ink lg:hidden"
+          >
+            {open ? t.header.menuOpen : t.header.menuClosed}
+            <span className={`inline-block h-1.5 w-1.5 rounded-full bg-terra transition-transform ${open ? 'rotate-45' : ''}`} />
+          </button>
         </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-ink/10 bg-paper/95 lg:hidden"
+          >
+            <div className="flex flex-col px-5 py-2 sm:px-8">
+              {NAV.map((n, i) => (
+                <button
+                  key={n.id}
+                  onClick={() => go(n.id)}
+                  className="flex items-center gap-3 border-b border-dashed border-ink/10 py-3 text-start last:border-0"
+                >
+                  <span className="font-tech text-[9px] text-terra">0{i + 1}</span>
+                  <span className="font-tech text-[11px] uppercase tracking-[0.2em] text-ink">{t.nav[n.id]}</span>
+                </button>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
+  );
+}
 
-    <!-- ========================= -->
-    <!-- Hero Section -->
-    <!-- ========================= -->
-    <section id="hero">
-        <div class="container">
-            <h1>مشروعك ليس متأخراً… بياناتك هي المتأخرة.</h1>
-            <p>
-                في أغلب المكاتب الهندسية، المشكلة ليست في الكفاءة الفنية،
-                بل في تشتت المعلومات بين الرسومات، الرسائل، الجداول، والملفات المالية.
-                عندما لا توجد مرجعية تشغيلية واحدة للحقيقة (Single Source of Truth)،
-                يصبح اتخاذ القرار بطيئاً ومكلفاً ومحفوفاً بالمخاطر.
-            </p>
-            <p>
-                يتم هنا تحويل الفوضى التشغيلية إلى نظام واضح
-                يربط كل معلومة بمصدرها ويمنع تضارب النسخ ويقلل الهدر الزمني.
-            </p>
-            <a href="#contact" class="btn">احجز جلسة تشخيص تشغيلية مجانية</a>
-        </div>
-    </section>
+/* ══════════════════════════════════════════════════════════════
+   BLUEPRINT SVG
+   ══════════════════════════════════════════════════════════════ */
 
-    <!-- ========================= -->
-    <!-- Problem Section -->
-    <!-- ========================= -->
-    <section id="problem">
-        <div class="container">
-            <h2>الفوضى التشغيلية لا تظهر فجأة… بل تتراكم يومياً.</h2>
-            <h3>هل يحدث هذا داخل مكتبك؟</h3>
+function BlueprintSVG({ activeId, onHover, onSelect, onLeave, lang, t }) {
+  const active = NODES.find((n) => n.id === activeId);
+  const isAr = lang === 'ar';
+  const monoFont = "'IBM Plex Mono','IBM Plex Sans Arabic',monospace";
 
-            <ul>
-                <li><i class="fas fa-exclamation-circle"></i> أكثر من 40 رسالة يومياً بين واتساب والبريد الإلكتروني بدون سجل قرار واضح.</li>
-                <li><i class="fas fa-copy"></i> وجود 4–6 نسخ من نفس المخطط ولا أحد يعلم أيها المعتمد فعلياً.</li>
-                <li><i class="fas fa-calendar-alt"></i> جدول زمني لا يعكس الواقع التنفيذي في الموقع.</li>
-                <li><i class="fas fa-file-alt"></i> إعداد تقرير أسبوعي يستغرق ساعتين إلى ثلاث ساعات بسبب جمع البيانات يدوياً.</li>
-                <li><i class="fas fa-chart-line"></i> تضارب بين التقدم المالي والتقدم الفعلي للأعمال.</li>
-                <li><i class="fas fa-sync-alt"></i> إعادة إرسال نفس الملفات أكثر من مرة بسبب ضعف إدارة الإصدارات.</li>
-            </ul>
+  return (
+    <svg viewBox="0 0 760 640" className="h-auto w-full select-none" role="img" aria-label={t.blueprint.aria}>
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#3F6484" strokeOpacity="0.16" strokeWidth="1" />
+        </pattern>
+        <radialGradient id="coreGlow">
+          <stop offset="0%" stopColor={active ? active.accent : '#3F6484'} stopOpacity="0.16" />
+          <stop offset="100%" stopColor={active ? active.accent : '#3F6484'} stopOpacity="0" />
+        </radialGradient>
+      </defs>
 
-            <p>
-                عندما لا تكون البيانات مترابطة، يبدأ الفريق بالعمل وفق افتراضات.
-                ومع مرور الوقت تتحول الافتراضات إلى أخطاء تنفيذية مكلفة.
-            </p>
+      <rect x="18" y="18" width="724" height="604" fill="none" stroke="#243038" strokeOpacity="0.13" strokeWidth="1" />
+      <rect x="26" y="26" width="708" height="588" fill="url(#hatch)" opacity="0.35" />
 
-            <p>
-                المشكلة ليست في الأفراد.  
-                المشكلة في غياب هيكل تشغيل واضح يحكم تدفق المعلومات.
-            </p>
-        </div>
-    </section>
+      {[[18, 18], [742, 18], [18, 622], [742, 622]].map(([x, y], i) => (
+        <g key={i} stroke="#243038" strokeOpacity="0.35" strokeWidth="1">
+          <line x1={x - 8} y1={y} x2={x + 8} y2={y} />
+          <line x1={x} y1={y - 8} x2={x} y2={y + 8} />
+        </g>
+      ))}
 
-    <!-- ========================= -->
-    <!-- Cost Section -->
-    <!-- ========================= -->
-    <section id="cost">
-        <div class="container">
-            <h2>ما تكلفة استمرار الوضع الحالي؟</h2>
+      <circle cx="380" cy="330" r="180" fill="url(#coreGlow)" />
 
-            <p>لنحسب بشكل محافظ:</p>
+      <g fill="none" stroke="#3F6484" strokeOpacity="0.28" strokeWidth="1" strokeDasharray="4 8">
+        <path d="M140,160 Q380,30 620,160" className="flow" />
+        <path d="M620,160 Q700,410 380,530" className="flow" style={{ animationDelay: '-8s' }} />
+        <path d="M380,530 Q40,420 140,160" className="flow" style={{ animationDelay: '-16s' }} />
+      </g>
 
-            <ul>
-                <li><i class="fas fa-clock"></i> ساعتان يومياً ضائعة لكل مهندس.</li>
-                <li><i class="fas fa-calendar-day"></i> 20 يوم عمل شهرياً.</li>
-                <li><i class="fas fa-users"></i> 3 مهندسين في الفريق.</li>
-            </ul>
+      {NODES.map((n) => {
+        const isActive = activeId === n.id;
+        return (
+          <g key={n.id} fill="none">
+            <path
+              d={n.path}
+              stroke="#3F6484"
+              strokeOpacity={isActive ? 0.85 : 0.4}
+              strokeWidth={isActive ? 2 : 1.2}
+              strokeDasharray="5 9"
+              className="flow-fast"
+            />
+            {isActive && (
+              <motion.path
+                d={n.path}
+                stroke={n.accent}
+                strokeWidth="2.4"
+                strokeDasharray="5 9"
+                className="flow-fast"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35 }}
+              />
+            )}
+          </g>
+        );
+      })}
 
-            <div class="cost-highlight">
-                2 × 20 × 3 = 120 ساعة ضائعة شهرياً.
+      {/* INTEGRATION CORE */}
+      <g>
+        <circle cx="380" cy="330" r="62" fill="none" stroke="#3F6484" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 7">
+          <animateTransform attributeName="transform" type="rotate" from="0 380 330" to="360 380 330" dur="48s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="380" cy="330" r="46" fill="none" stroke="#3F6484" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="2 6">
+          <animateTransform attributeName="transform" type="rotate" from="360 380 330" to="0 380 330" dur="62s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="380" cy="330" r="34" fill="#F6F1E7" stroke="#243038" strokeOpacity="0.45" strokeWidth="1.2" />
+        <text
+          x="380" y="326" textAnchor="middle" fontFamily={monoFont}
+          fontSize={isAr ? 9 : 9} letterSpacing={isAr ? 0 : 1.6} fill="#243038"
+        >
+          {t.blueprint.core1}
+        </text>
+        <text
+          x="380" y="339" textAnchor="middle" fontFamily={monoFont}
+          fontSize={isAr ? 9 : 9} letterSpacing={isAr ? 0 : 1.6} fill="#243038"
+        >
+          {t.blueprint.core2}
+        </text>
+        <text
+          x="380" y="308" textAnchor="middle" fontFamily={monoFont}
+          fontSize="7" letterSpacing={isAr ? 0 : 2} fill="#C05B3E"
+        >
+          {t.blueprint.hub}
+        </text>
+      </g>
+
+      {/* NODES */}
+      {NODES.map((n) => {
+        const isActive = activeId === n.id;
+        return (
+          <g
+            key={n.id}
+            onMouseEnter={() => onHover(n.id)}
+            onMouseLeave={onLeave}
+            onClick={() => onSelect(n.id)}
+            style={{ cursor: 'pointer' }}
+          >
+            <circle className="pulse-ring" cx={n.x} cy={n.y} r="30" fill="none" stroke={n.accent} strokeWidth="1.2" style={{ animationDelay: n.delay }} />
+            <circle
+              cx={n.x} cy={n.y} r={isActive ? 33 : 28}
+              fill="#F6F1E7" stroke={n.accent}
+              strokeWidth={isActive ? 2.2 : 1.3}
+              style={{ transition: 'all 0.35s cubic-bezier(.22,1,.36,1)' }}
+            />
+            {isActive && (
+              <circle cx={n.x} cy={n.y} r="38" fill="none" stroke={n.accent} strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 5" />
+            )}
+
+            <g transform={`translate(${n.x},${n.y})`} fill="none" stroke={n.accent} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              {n.id === 'agri' && <path d="M-9 8 C-9 -6 3 -11 11 -11 C11 1 3 8 -9 8 Z M-9 8 L-2 -1" />}
+              {n.id === 'mfg' && (
+                <>
+                  <circle r="6.5" />
+                  <path d="M0 -12 v3.5 M0 8.5 v3.5 M-12 0 h3.5 M8.5 0 h3.5 M-8.5 -8.5 l2.5 2.5 M6 6 l2.5 2.5 M8.5 -8.5 l-2.5 2.5 M-6 6 l-2.5 2.5" />
+                </>
+              )}
+              {n.id === 'log' && (
+                <>
+                  <path d="M-10 -5 h20 v11 h-20 z" />
+                  <path d="M-10 -5 l4 -5 h12 l4 5" />
+                  <path d="M-3 6 v-6 h6 v6" />
+                </>
+              )}
+            </g>
+
+            <text
+              x={n.x} y={n.y + 58} textAnchor="middle"
+              fontFamily={monoFont}
+              fontSize={isAr ? 9 : 10}
+              letterSpacing={isAr ? 0 : 1.8}
+              fill="#243038"
+            >
+              {n.label[lang]}
+            </text>
+            <text
+              x={n.x} y={n.y + 74} textAnchor="middle"
+              fontFamily="'IBM Plex Mono', monospace"
+              fontSize="8.5" letterSpacing="2.5" fill={n.accent}
+            >
+              {n.code}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* drafting annotations */}
+      <g fontFamily={monoFont} fill="#243038" fillOpacity="0.4" fontSize={isAr ? 7 : 8} letterSpacing={isAr ? 0 : 1.6}>
+        <text x={isAr ? 726 : 34} y="612" textAnchor={isAr ? 'end' : 'start'}>{t.blueprint.fig}</text>
+        <text x={isAr ? 34 : 726} y="612" textAnchor={isAr ? 'start' : 'end'}>{t.blueprint.scale}</text>
+        <text x={isAr ? 726 : 34} y="42" textAnchor={isAr ? 'end' : 'start'}>{t.blueprint.grid}</text>
+      </g>
+
+      <g transform="translate(600,596)" stroke="#243038" strokeOpacity="0.35" strokeWidth="1">
+        <line x1="0" y1="0" x2="90" y2="0" />
+        <line x1="0" y1="-4" x2="0" y2="4" />
+        <line x1="30" y1="-3" x2="30" y2="3" />
+        <line x1="60" y1="-3" x2="60" y2="3" />
+        <line x1="90" y1="-4" x2="90" y2="4" />
+      </g>
+
+      <g transform="translate(660,80)" stroke="#243038" strokeOpacity="0.35" strokeWidth="1" fill="none">
+        <circle r="14" />
+        <path d="M0 -10 L5 6 L0 2 L-5 6 Z" fill="#243038" fillOpacity="0.3" />
+      </g>
+    </svg>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PROBLEM ROW + DIAGNOSTIC PANEL
+   ══════════════════════════════════════════════════════════════ */
+
+function ProblemRow({ p, resolved, onToggle, accent, lang, t }) {
+  return (
+    <div className="border-b border-dashed border-ink/15 last:border-0">
+      <button
+        onClick={onToggle}
+        className="group flex w-full items-start gap-3 py-3 text-start transition-colors hover:bg-ink/[0.03]"
+      >
+        <span
+          className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border font-tech text-[8px] transition-all"
+          style={{
+            borderColor: resolved ? accent : 'rgba(192,91,62,0.6)',
+            color: resolved ? accent : '#C05B3E',
+            background: resolved ? accent + '1a' : 'transparent'
+          }}
+        >
+          {resolved ? '✓' : '!'}
+        </span>
+
+        <span className="flex-1">
+          <span
+            className={`block font-head text-[13px] leading-snug transition-all ${
+              resolved ? 'text-ink2/45 line-through decoration-terra/50' : 'text-ink'
+            }`}
+          >
+            {p.t[lang]}
+          </span>
+        </span>
+
+        <span
+          className="mt-0.5 shrink-0 font-tech text-[8px] tracking-[0.2em] opacity-0 transition-opacity group-hover:opacity-70"
+          style={{ color: resolved ? accent : '#C05B3E' }}
+        >
+          {resolved ? t.blueprint.undo : t.blueprint.resolve}
+        </span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {resolved && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="mb-3 ms-7 border-s-2 ps-3" style={{ borderColor: accent }}>
+              <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/60">{t.blueprint.solution}</div>
+              <div className="mt-1 font-head text-[12.5px] leading-snug text-ink">{p.sol[lang]}</div>
+              <div
+                className="mt-2 inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-tech text-[9.5px] tracking-wide"
+                style={{ background: accent + '18', color: accent }}
+              >
+                ▲ {p.metric[lang]}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function DiagnosticPanel({ activeId, resolved, setResolved, pinned, setPinned, setActiveId, lang, t }) {
+  const node = NODES.find((n) => n.id === activeId);
+  const solved = node ? node.problems.filter((p) => resolved[p.id]).length : 0;
+  const total = node ? node.problems.length : 0;
+  const pct = total ? Math.round((solved / total) * 100) : 0;
+
+  const toggle = (id) => setResolved((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  return (
+    <Panel className="flex h-full flex-col p-5 sm:p-6">
+      <div className="mb-4 flex items-center justify-between">
+        <span className="font-tech text-[9px] tracking-[0.35em] text-ink2/60">{t.blueprint.diagnostic}</span>
+        <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/50">
+          {node ? `${solved}/${total} ${t.blueprint.resolved}` : t.blueprint.standby}
+        </span>
+      </div>
+
+      <AnimatePresence mode="wait">
+        {!node ? (
+          <motion.div
+            key="empty"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3 }}
+            className="flex flex-1 flex-col justify-center"
+          >
+            <div className="mb-5">
+              <div className="font-head text-[19px] leading-snug text-ink">
+                {t.blueprint.emptyTitle}
+              </div>
+              <p className="mt-2 font-hand text-[13.5px] leading-relaxed text-ink2">
+                {t.blueprint.emptyDesc}
+              </p>
             </div>
 
-            <p>إذا كان متوسط تكلفة ساعة المهندس 60 ريال:</p>
-
-            <h3 style="font-size: 2.5rem; color: var(--secondary); text-align: center;">120 × 60 = 7,200 ريال شهرياً كنزيف تشغيلي مباشر.</h3>
-
-            <p>هذا الرقم لا يشمل:</p>
-
-            <ul>
-                <li><i class="fas fa-tools"></i> تكلفة إعادة العمل.</li>
-                <li><i class="fas fa-hourglass-half"></i> تأخير الاعتمادات.</li>
-                <li><i class="fas fa-handshake"></i> خسارة الثقة أمام العميل.</li>
-                <li><i class="fas fa-brain"></i> الإجهاد الإداري للفريق.</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- ========================= -->
-    <!-- Solution Section -->
-    <!-- ========================= -->
-    <section id="solution">
-        <div class="container">
-            <h2>الحل: مرجعية تشغيلية موحدة قابلة للتوسع</h2>
-            <div class="solution-cards">
-                <article class="card">
-                    <i class="fas fa-database"></i>
-                    <h3>1. مرجعية واحدة للحقيقة</h3>
-                    <p>
-                        يتم إنشاء نظام موحد لإدارة الإصدارات يمنع تضارب النسخ،
-                        ويحدد بوضوح: الإصدار، تاريخ الاعتماد، الجهة المعتمدة،
-                        وحالة كل مستند أو مخطط.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <i class="fas fa-hard-hat"></i>
-                    <h3>2. ربط الموقع بالمكتب</h3>
-                    <p>
-                        يتم ربط التقدم الفعلي في الموقع بالجدول الزمني
-                        عبر آلية توثيق واضحة تسمح بتحديث التقارير
-                        بناءً على بيانات ميدانية فعلية لا تقديرات شخصية.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <i class="fas fa-comments"></i>
-                    <h3>3. تحويل الرسائل إلى سجل قرارات</h3>
-                    <p>
-                        كل موافقة أو توجيه يتم تحويله من محادثة عابرة
-                        إلى سجل رسمي يمكن تتبعه وربطه بالمخطط أو البند أو العقد.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <i class="fas fa-chart-pie"></i>
-                    <h3>4. تقليل زمن التقارير بنسبة تصل إلى 60%</h3>
-                    <p>
-                        من خلال إعادة هيكلة تدفق البيانات،
-                        يصبح التقرير ناتجاً طبيعياً للنظام
-                        بدلاً من كونه عملاً يدوياً منفصلاً.
-                    </p>
-                </article>
+            <div className="space-y-2">
+              {NODES.map((n) => (
+                <button
+                  key={n.id}
+                  onClick={() => { setActiveId(n.id); setPinned(true); }}
+                  className="group flex w-full items-center gap-3 border border-ink/12 bg-white/40 px-3 py-2.5 text-start transition-all hover:border-ink/30 hover:bg-white/70"
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ background: n.accent }} />
+                  <span className="flex-1 font-tech text-[10px] tracking-[0.15em] text-ink">
+                    {n.short[lang].toUpperCase()}
+                  </span>
+                  <span className="font-tech text-[9px] tracking-[0.2em] text-ink2/50 transition-colors group-hover:text-terra">
+                    {t.blueprint.open}
+                  </span>
+                </button>
+              ))}
             </div>
-        </div>
-    </section>
-
-    <!-- ========================= -->
-    <!-- Proof Section (نتائج عملية) -->
-    <!-- ========================= -->
-    <section id="proof">
-        <div class="container">
-            <h2>نتائج عملية مثبتة</h2>
-            <div class="results-grid">
-                <div class="result-item">
-                    <i class="fas fa-building"></i>
-                    إدارة وتنسيق أكثر من 140 وحدة تراثية ضمن بيئة تنظيمية متعددة الأطراف.
+          </motion.div>
+        ) : (
+          <motion.div
+            key={node.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-1 flex-col"
+          >
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <div>
+                <div className="font-tech text-[9px] tracking-[0.3em]" style={{ color: node.accent }}>
+                  {node.code}
                 </div>
-                <div class="result-item">
-                    <i class="fas fa-check-circle"></i>
-                    خفض نسبة المراجعات الميدانية إلى أقل من 6% عبر ضبط مرجعية البيانات.
-                </div>
-                <div class="result-item">
-                    <i class="fas fa-calendar-check"></i>
-                    منع تأخير مشروع لمدة شهرين نتيجة حل تضارب بيانات بين ثلاث جهات إشرافية.
-                </div>
-                <div class="result-item">
-                    <i class="fas fa-archive"></i>
-                    تطوير نظام توثيق لا يزال مستخدماً تنظيمياً بعد أكثر من عامين.
-                </div>
+                <h3 className="mt-1 font-head text-[17px] font-semibold leading-tight text-ink">
+                  {node.label[lang]}
+                </h3>
+              </div>
+              <button
+                onClick={() => { setPinned(false); setActiveId(null); }}
+                className="mt-1 shrink-0 border border-ink/20 px-2 py-1 font-tech text-[8px] tracking-[0.2em] text-ink2/70 transition-colors hover:border-terra hover:text-terra"
+              >
+                {t.blueprint.close}
+              </button>
             </div>
-        </div>
-    </section>
 
-    <!-- ========================= -->
-    <!-- Method Section -->
-    <!-- ========================= -->
-    <section id="method">
-        <div class="container">
-            <h2>آلية العمل</h2>
-            <div class="steps">
-                <div class="step">تحليل تشغيلي شامل للوضع الحالي: تدفق الرسائل، إدارة الإصدارات، التقارير، والربط المالي.</div>
-                <div class="step">تحديد نقاط النزيف الحرجة (إصدارات – قرارات – جداول – مالية).</div>
-                <div class="step">تصميم هيكل تدفق معلومات واضح ومترابط.</div>
-                <div class="step">تطبيق النظام وتدريب الفريق على استخدامه.</div>
-                <div class="step">تثبيت مرجعية تشغيلية قابلة للتوسع مع نمو المشاريع.</div>
+            <div className="mb-4">
+              <div className="h-[3px] w-full overflow-hidden bg-ink/10">
+                <motion.div
+                  className="h-full"
+                  style={{ background: node.accent }}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${pct}%` }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="font-tech text-[8px] tracking-[0.25em] text-ink2/50">{t.blueprint.detected}</span>
+                {pct === 100 && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="flex items-center gap-1 font-tech text-[8px] tracking-[0.2em]"
+                    style={{ color: node.accent }}
+                  >
+                    {t.blueprint.optimised}
+                  </motion.span>
+                )}
+              </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ========================= -->
-    <!-- About Section -->
-    <!-- ========================= -->
-    <section id="about">
-        <div class="container">
-            <h2>عن خالد محمود عبداللطيف</h2>
-            <p style="font-size: 1.3rem;">
-                مهندس معماري متخصص في التوثيق الرقمي والتنسيق متعدد الأطراف،
-                بخبرة تزيد عن 6 سنوات في السوق السعودي والمصري.
-            </p>
-            <p style="font-size: 1.3rem;">
-                تم العمل على مشاريع تتجاوز قيمتها 50 مليون ريال
-                ضمن بيئات تنظيمية معقدة وجهات متعددة.
-            </p>
-            <p style="font-size: 1.3rem;">
-                التركيز الأساسي: تحويل البيانات المتناثرة
-                إلى منظومة تشغيلية تقلل المخاطر وتسرّع القرار
-                وتمنح الإدارة رؤية واضحة لحظة بلحظة.
-            </p>
-        </div>
-    </section>
-
-    <!-- ========================= -->
-    <!-- Contact Section -->
-    <!-- ========================= -->
-    <section id="contact">
-        <div class="container">
-            <h2>ابدأ بخطوة واحدة واضحة</h2>
-            <p style="text-align: center; font-size: 1.3rem;">
-                احجز جلسة تشخيص تشغيلية لمدة 30 دقيقة.
-                سيتم خلالها تحديد ثلاث نقاط نزيف فوري داخل مكتبك
-                مع توصيات عملية قابلة للتنفيذ.
-            </p>
-
-            <div class="contact-info">
-                <address style="font-style: normal;">
-                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:Khlid135ksa@gmail.com">Khlid135ksa@gmail.com</a></p>
-                    <p><i class="fas fa-phone-alt"></i> Phone: <a href="tel:+966552877318">+966 55 287 7318</a></p>
-                </address>
-                <a href="mailto:Khlid135ksa@gmail.com?subject=حجز%20جلسة%20تشخيص%20تشغيلية" class="btn" style="margin-top: 1.5rem;">احجز الجلسة الآن</a>
+            <div className="flex-1 overflow-y-auto pe-1 no-scrollbar">
+              {node.problems.map((p) => (
+                <ProblemRow
+                  key={p.id}
+                  p={p}
+                  resolved={!!resolved[p.id]}
+                  onToggle={() => toggle(p.id)}
+                  accent={node.accent}
+                  lang={lang}
+                  t={t}
+                />
+              ))}
             </div>
-        </div>
-    </section>
 
-    <!-- ========================= -->
-    <!-- Footer -->
-    <!-- ========================= -->
-    <footer>
-        <p>© 2025 Khaled Abdullatif. All Rights Reserved</p>
+            {pct === 100 && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-4 border-t border-dashed border-ink/15 pt-3"
+              >
+                <div className="font-hand text-[13px] leading-relaxed text-ink2">
+                  {t.blueprint.allResolved}
+                </div>
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Panel>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════════ */
+
+function Hero({ lang, t }) {
+  const [activeId, setActiveId] = useState(null);
+  const [pinned, setPinned] = useState(false);
+  const [resolved, setResolved] = useState({});
+
+  const handleHover = (id) => { if (!pinned) setActiveId(id); };
+  const handleLeave = () => { if (!pinned) setActiveId(null); };
+  const handleSelect = (id) => { setActiveId(id); setPinned(true); };
+
+  return (
+    <section id="blueprint" className="relative scroll-mt-24 px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <div className="mx-auto max-w-[1400px]">
+
+        <div className="mb-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mb-4 flex items-center gap-3">
+                <span className="font-tech text-[10px] tracking-[0.4em] text-terra">{t.hero.num}</span>
+                <span className="h-px w-10 bg-ink/25" />
+                <span className="font-tech text-[10px] tracking-[0.4em] text-ink/70">{t.hero.eyebrow}</span>
+              </div>
+
+              <h1 className="font-head text-[clamp(2.1rem,5.6vw,4.4rem)] font-semibold leading-[0.98] tracking-tight text-ink">
+                {t.hero.title1}
+                <br />
+                {t.hero.title2}{' '}
+                <span className="relative inline-block">
+                  <span className="relative z-10 italic font-hand text-terra">{t.hero.titleHighlight}</span>
+                  <span className="absolute -bottom-1 inset-x-0 z-0 h-[7px] bg-ochre/40" />
+                </span>
+                .
+              </h1>
+
+              <p className="mt-6 max-w-2xl font-hand text-[15px] leading-relaxed text-ink2 sm:text-[16.5px]">
+                {t.hero.desc}
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  onClick={() => document.getElementById('engine')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="group relative overflow-hidden border border-ink bg-ink px-5 py-3 font-tech text-[10px] tracking-[0.25em] text-paper transition-colors hover:border-terra"
+                >
+                  <span className="relative z-10">{t.hero.cta1}</span>
+                  <span className="absolute inset-0 -translate-y-full bg-terra transition-transform duration-300 group-hover:translate-y-0" />
+                </button>
+                <button
+                  onClick={() => document.getElementById('diagnostics')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="border border-ink/30 px-5 py-3 font-tech text-[10px] tracking-[0.25em] text-ink transition-colors hover:border-terra hover:text-terra"
+                >
+                  {t.hero.cta2}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4"
+          >
+            <Panel className="p-0">
+              <div className="grid grid-cols-2 divide-x divide-y divide-ink/12">
+                {[
+                  [t.hero.titleBlock.drawnBy, t.hero.titleBlock.drawnByValue],
+                  [t.hero.titleBlock.discipline, t.hero.titleBlock.disciplineValue],
+                  [t.hero.titleBlock.scale, t.hero.titleBlock.scaleValue],
+                  [t.hero.titleBlock.sheet, t.hero.titleBlock.sheetValue]
+                ].map(([k, v], i) => (
+                  <div key={i} className="px-4 py-3">
+                    <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/55">{k}</div>
+                    <div className="mt-1 font-tech text-[11px] tracking-[0.1em] text-ink">{v}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-ink/12 px-4 py-3">
+                <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/55">{t.hero.titleBlock.status}</div>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-olive" />
+                  <span className="font-tech text-[10.5px] tracking-[0.1em] text-ink">{t.hero.titleBlock.statusValue}</span>
+                </div>
+              </div>
+            </Panel>
+          </motion.div>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 xl:col-span-8"
+          >
+            <Panel className="overflow-hidden bg-white/30 p-2 sm:p-4">
+              <BlueprintSVG
+                activeId={activeId}
+                onHover={handleHover}
+                onSelect={handleSelect}
+                onLeave={handleLeave}
+                lang={lang}
+                t={t}
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-2">
+                <span className="font-tech text-[8.5px] tracking-[0.25em] text-ink2/60">
+                  {t.blueprint.hoverHint}
+                </span>
+                <span className="font-tech text-[8.5px] tracking-[0.25em] text-ink2/60">
+                  {t.blueprint.stats}
+                </span>
+              </div>
+            </Panel>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 xl:col-span-4"
+          >
+            <DiagnosticPanel
+              activeId={activeId}
+              resolved={resolved}
+              setResolved={setResolved}
+              pinned={pinned}
+              setPinned={setPinned}
+              setActiveId={setActiveId}
+              lang={lang}
+              t={t}
+            />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SIMULATOR
+   ══════════════════════════════════════════════════════════════ */
+
+function Simulator({ onRequest, lang, t }) {
+  const [sectorKey, setSectorKey] = useState(null);
+  const [challengeId, setChallengeId] = useState(null);
+
+  const sector = sectorKey ? SIM[sectorKey] : null;
+  const challenge = sector ? sector.challenges.find((c) => c.id === challengeId) : null;
+
+  const reset = () => { setSectorKey(null); setChallengeId(null); };
+  const step = !sector ? 1 : !challenge ? 2 : 3;
+
+  return (
+    <section id="engine" className="relative scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionLabel num={t.engine.num} title={t.engine.title} sub={t.engine.sub} />
+
+        <div className="grid gap-5 lg:grid-cols-12">
+          <Panel className="p-5 sm:p-7 lg:col-span-7">
+            <div className="mb-8">
+              <div className="mb-4 flex items-center gap-3">
+                <span className={`font-tech text-[9px] tracking-[0.3em] ${step >= 1 ? 'text-terra' : 'text-ink2/40'}`}>
+                  {t.engine.step1}
+                </span>
+                <span className="h-px flex-1 bg-ink/12" />
+                <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/50">{t.engine.step1Label}</span>
+              </div>
+
+              <h3 className="font-head text-[19px] font-semibold leading-snug text-ink sm:text-[22px]">
+                {t.engine.step1Q}
+              </h3>
+
+              <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                {Object.values(SIM).map((s) => {
+                  const active = sectorKey === s.key;
+                  return (
+                    <button
+                      key={s.key}
+                      onClick={() => { setSectorKey(s.key); setChallengeId(null); }}
+                      className={`group relative flex items-center gap-3 border px-4 py-3.5 text-start transition-all duration-300 ${
+                        active ? 'border-transparent bg-white/80 shadow-[0_0_0_1.5px]' : 'border-ink/15 bg-white/35 hover:border-ink/35 hover:bg-white/60'
+                      }`}
+                      style={active ? { boxShadow: `0 0 0 1.5px ${s.accent}` } : undefined}
+                    >
+                      <span
+                        className="grid h-8 w-8 shrink-0 place-items-center border font-tech text-[13px]"
+                        style={{ borderColor: active ? s.accent : 'rgba(36,48,56,0.18)', color: active ? s.accent : '#5A6B78' }}
+                      >
+                        {s.icon}
+                      </span>
+                      <span className="flex-1 font-head text-[13px] leading-snug text-ink">{s.label[lang]}</span>
+                      <span
+                        className="font-tech text-[9px] transition-opacity"
+                        style={{ color: s.accent, opacity: active ? 1 : 0 }}
+                      >
+                        ✓
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <AnimatePresence>
+              {sector && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="font-tech text-[9px] tracking-[0.3em] text-terra">{t.engine.step2}</span>
+                    <span className="h-px flex-1 bg-ink/12" />
+                    <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/50">{t.engine.step2Label}</span>
+                  </div>
+
+                  <p className="mb-4 font-hand text-[14px] text-ink2">{t.engine.step2Q}</p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {sector.challenges.map((c) => {
+                      const active = challengeId === c.id;
+                      return (
+                        <button
+                          key={c.id}
+                          onClick={() => setChallengeId(c.id)}
+                          className={`border px-3.5 py-2 font-tech text-[10px] tracking-[0.12em] transition-all duration-300 ${
+                            active ? 'text-white' : 'border-ink/20 text-ink2 hover:border-ink/45 hover:text-ink'
+                          }`}
+                          style={active ? { background: sector.accent, borderColor: sector.accent } : undefined}
+                        >
+                          {c.label[lang].toUpperCase()}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {sector && (
+              <div className="mt-6 flex items-center justify-between border-t border-dashed border-ink/15 pt-4">
+                <button
+                  onClick={reset}
+                  className="font-tech text-[9px] tracking-[0.25em] text-ink2/60 transition-colors hover:text-terra"
+                >
+                  {t.engine.reset}
+                </button>
+                <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/40">
+                  {t.engine.stepX} {step} {t.engine.stepOf}
+                </span>
+              </div>
+            )}
+          </Panel>
+
+          <Panel className="p-5 sm:p-7 lg:col-span-5">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="font-tech text-[9px] tracking-[0.35em] text-ink2/60">{t.engine.readout}</span>
+              <span className="flex items-center gap-1.5 font-tech text-[9px] tracking-[0.2em] text-ink2/45">
+                <span className={`h-1.5 w-1.5 rounded-full ${challenge ? 'bg-olive' : 'bg-ink/20'}`} />
+                {challenge ? t.engine.live : t.engine.idle}
+              </span>
+            </div>
+
+            <AnimatePresence mode="wait">
+              {!challenge ? (
+                <motion.div
+                  key="idle"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex min-h-[300px] flex-col items-center justify-center text-center"
+                >
+                  <svg width="90" height="90" viewBox="0 0 100 100" className="mb-4 opacity-40 floaty">
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="#3F6484" strokeWidth="1" strokeDasharray="3 6" />
+                    <circle cx="50" cy="50" r="16" fill="none" stroke="#3F6484" strokeWidth="1" />
+                    <line x1="50" y1="8" x2="50" y2="30" stroke="#3F6484" strokeWidth="1" />
+                    <line x1="50" y1="70" x2="50" y2="92" stroke="#3F6484" strokeWidth="1" />
+                    <line x1="8" y1="50" x2="30" y2="50" stroke="#3F6484" strokeWidth="1" />
+                    <line x1="70" y1="50" x2="92" y2="50" stroke="#3F6484" strokeWidth="1" />
+                  </svg>
+                  <p className="font-hand text-[14px] leading-relaxed text-ink2">
+                    {t.engine.idleText}
+                    <br />
+                    {t.engine.idleText2}
+                  </p>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={challenge.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="font-tech text-[9px] tracking-[0.3em]" style={{ color: sector.accent }}>
+                    {sector.label[lang].toUpperCase()} / {challenge.label[lang].toUpperCase()}
+                  </div>
+
+                  <p className="mt-3 font-head text-[13.5px] leading-relaxed text-ink">
+                    {sector.diagnosis[lang]}
+                  </p>
+
+                  <div className="my-5 border-s-2 ps-4" style={{ borderColor: sector.accent }}>
+                    <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/60">{t.engine.intervention}</div>
+                    <p className="mt-1.5 font-hand text-[13.5px] leading-relaxed text-ink2">
+                      {challenge.line[lang]}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/60">{t.engine.benefits}</div>
+                    {challenge.kpis.map((k, i) => (
+                      <div key={i}>
+                        <div className="mb-1 flex items-baseline justify-between">
+                          <span className="font-tech text-[9.5px] tracking-[0.12em] text-ink2">{k.l[lang]}</span>
+                          <span className="font-head text-[13px] font-semibold" style={{ color: sector.accent }}>
+                            {k.v}
+                          </span>
+                        </div>
+                        <div className="h-[5px] w-full overflow-hidden bg-ink/[0.08]">
+                          <motion.div
+                            className="h-full"
+                            style={{ background: sector.accent, opacity: 0.85 }}
+                            initial={{ width: 0 }}
+                            animate={{ width: `${k.w}%` }}
+                            transition={{ duration: 0.7, delay: 0.12 * i, ease: [0.22, 1, 0.36, 1] }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={() => onRequest({ sectorKey, challengeLabel: challenge.label[lang] })}
+                    className="group relative mt-6 w-full overflow-hidden border border-ink bg-ink px-5 py-3.5 font-tech text-[10px] tracking-[0.22em] text-paper"
+                  >
+                    <span className="relative z-10">{t.engine.cta}</span>
+                    <span
+                      className="absolute inset-0 -translate-y-full transition-transform duration-400 group-hover:translate-y-0"
+                      style={{ background: sector.accent }}
+                    />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Panel>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CASE STUDIES
+   ══════════════════════════════════════════════════════════════ */
+
+function CaseCard({ c, index, lang, t }) {
+  const [flipped, setFlipped] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="[perspective:1600px]"
+    >
+      <div
+        onClick={() => setFlipped((v) => !v)}
+        className="relative h-[430px] w-full cursor-pointer [transform-style:preserve-3d] sm:h-[400px]"
+        style={{ WebkitTapHighlightColor: 'transparent' }}
+      >
+        <motion.div
+          className="absolute inset-0 [transform-style:preserve-3d]"
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="absolute inset-0 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]">
+            <Panel className="flex h-full flex-col p-6">
+              <div className="flex items-center justify-between">
+                <span className="font-tech text-[9px] tracking-[0.3em]" style={{ color: c.accent }}>
+                  {c.tag[lang]}
+                </span>
+                <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/40">
+                  0{index + 1}
+                </span>
+              </div>
+
+              <h3 className="mt-5 font-head text-[20px] font-semibold leading-tight text-ink">
+                {c.title[lang]}
+              </h3>
+
+              <div className="my-5 h-px w-full" style={{ background: c.accent + '33' }} />
+
+              <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/55">{t.cases.problem}</div>
+              <p className="mt-2 flex-1 font-hand text-[14px] leading-relaxed text-ink2">
+                {c.problem[lang]}
+              </p>
+
+              <div className="mt-5 flex items-center justify-between">
+                <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/50">
+                  {t.cases.tapFlip}
+                </span>
+                <span
+                  className="grid h-7 w-7 place-items-center rounded-full border font-tech text-[11px]"
+                  style={{ borderColor: c.accent + '55', color: c.accent }}
+                >
+                  ↻
+                </span>
+              </div>
+            </Panel>
+          </div>
+
+          <div
+            className="absolute inset-0 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]"
+            style={{ transform: 'rotateY(180deg)' }}
+          >
+            <Panel className="flex h-full flex-col p-6">
+              <div className="flex items-center justify-between">
+                <span className="font-tech text-[9px] tracking-[0.3em]" style={{ color: c.accent }}>
+                  {t.cases.solution}
+                </span>
+                <span className="font-tech text-[9px] tracking-[0.25em] text-ink2/40">↺</span>
+              </div>
+
+              <ul className="mt-5 space-y-2.5">
+                {c.solution[lang].map((s, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: c.accent }} />
+                    <span className="font-hand text-[13.5px] leading-snug text-ink">{s}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="my-5 h-px w-full" style={{ background: c.accent + '33' }} />
+
+              <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/55">{t.cases.impact}</div>
+              <div className="mt-3 grid flex-1 grid-cols-3 gap-2">
+                {c.kpis.map((k, i) => (
+                  <div key={i} className="flex flex-col items-center justify-center border border-ink/12 bg-white/50 px-2 py-3 text-center">
+                    <span className="font-head text-[20px] font-semibold leading-none" style={{ color: c.accent }}>
+                      {k.v}
+                    </span>
+                    <span className="mt-1.5 font-tech text-[8px] leading-tight tracking-[0.15em] text-ink2/70">
+                      {k.l[lang].toUpperCase()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+function CaseStudies({ lang, t }) {
+  return (
+    <section id="cases" className="relative scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionLabel num={t.cases.num} title={t.cases.title} sub={t.cases.sub} />
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {CASES.map((c, i) => (
+            <CaseCard key={c.id} c={c} index={i} lang={lang} t={t} />
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10"
+        >
+          <Panel className="p-5 sm:p-6">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-tech text-[9px] tracking-[0.3em] text-ink2/60">{t.cases.expertise}</span>
+              <span className="h-px flex-1 bg-ink/10" />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {EXPERTISE[lang].map((e) => (
+                <span
+                  key={e}
+                  className="border border-ink/15 bg-white/45 px-3 py-1.5 font-tech text-[9.5px] tracking-[0.15em] text-ink2 transition-colors hover:border-terra hover:text-terra"
+                >
+                  {e.toUpperCase()}
+                </span>
+              ))}
+            </div>
+          </Panel>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CONTACT
+   ══════════════════════════════════════════════════════════════ */
+
+function Contact({ seed, lang, t }) {
+  const [name, setName] = useState('');
+  const [sectorKey, setSectorKey] = useState('factory');
+  const [location, setLocation] = useState('');
+  const [challenge, setChallenge] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (seed) {
+      if (seed.sectorKey) setSectorKey(seed.sectorKey);
+      if (seed.challengeLabel) setChallenge(seed.challengeLabel);
+    }
+  }, [seed]);
+
+  const sectorLabel = t.contact.sectorOptions[sectorKey];
+  const message = t.contact.messageTemplate(name.trim(), sectorLabel, location.trim(), challenge.trim());
+  const waLink = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch (e) {
+      setCopied(false);
+    }
+  };
+
+  const downloadVCard = () => {
+    const v = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Abdullatif;Khaled;;;',
+      'FN:Khaled Abdullatif',
+      'TITLE:' + t.vcard.title,
+      'TEL;TYPE=CELL,VOICE:+201095570140',
+      'NOTE:' + t.vcard.note,
+      'END:VCARD'
+    ].join('\r\n');
+    const blob = new Blob([v], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Khaled-Abdullatif.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const inputBase =
+    'inline-block min-w-0 border-b border-dashed border-ink/35 bg-transparent px-1 font-hand text-[16px] text-ink transition-colors focus:border-solid focus:border-terra';
+
+  return (
+    <section id="diagnostics" className="relative scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionLabel num={t.contact.num} title={t.contact.title} sub={t.contact.sub} />
+
+        <div className="grid gap-5 lg:grid-cols-12">
+          <Panel className="p-6 sm:p-9 lg:col-span-7">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="font-tech text-[9px] tracking-[0.3em] text-terra">{t.contact.intake}</span>
+              <span className="h-px flex-1 bg-ink/10" />
+            </div>
+
+            <p className="font-hand text-[17px] leading-[2.3] text-ink sm:text-[19px]">
+              {t.contact.formIntro1}
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t.contact.placeholderName}
+                className={`${inputBase} w-[8.5rem] sm:w-[10rem]`}
+              />
+              {t.contact.formIntro2}
+              <select
+                value={sectorKey}
+                onChange={(e) => setSectorKey(e.target.value)}
+                className="inline-block cursor-pointer border-b border-dashed border-ink/35 bg-transparent px-1 font-hand text-[16px] text-ink transition-colors focus:border-solid focus:border-terra"
+              >
+                {SECTOR_KEYS.map((k) => (
+                  <option key={k} value={k}>{t.contact.sectorOptions[k]}</option>
+                ))}
+              </select>
+              {t.contact.formIntro3}
+              <input
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder={t.contact.placeholderLocation}
+                className={`${inputBase} w-[7.5rem] sm:w-[9rem]`}
+              />
+              {t.contact.formIntro4}
+              <input
+                value={challenge}
+                onChange={(e) => setChallenge(e.target.value)}
+                placeholder={t.contact.placeholderChallenge}
+                className={`${inputBase} w-[11rem] sm:w-[14rem]`}
+              />
+              {t.contact.formIntro5}
+            </p>
+
+            <div className="mt-8 border border-ink/12 bg-white/40 p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-tech text-[8px] tracking-[0.3em] text-ink2/60">{t.contact.preview}</span>
+                <button
+                  onClick={copyMessage}
+                  className="font-tech text-[8px] tracking-[0.25em] text-ink2/60 transition-colors hover:text-terra"
+                >
+                  {copied ? t.contact.copied : t.contact.copy}
+                </button>
+              </div>
+              <p className="font-tech text-[11.5px] leading-relaxed text-ink2">{message}</p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex-1 overflow-hidden border border-olive bg-olive px-5 py-3.5 text-center font-tech text-[10px] tracking-[0.22em] text-white transition-colors sm:flex-none"
+              >
+                <span className="relative z-10">{t.contact.sendWhatsApp}</span>
+                <span className="absolute inset-0 -translate-y-full bg-ink transition-transform duration-300 group-hover:translate-y-0" />
+              </a>
+              <a
+                href="tel:+201095570140"
+                className="border border-ink/25 px-5 py-3.5 font-tech text-[10px] tracking-[0.22em] text-ink transition-colors hover:border-terra hover:text-terra"
+              >
+                {t.contact.call}
+              </a>
+              <button
+                onClick={downloadVCard}
+                className="border border-ink/25 px-5 py-3.5 font-tech text-[10px] tracking-[0.22em] text-ink transition-colors hover:border-ochre hover:text-ochre"
+              >
+                {t.contact.downloadCard}
+              </button>
+            </div>
+          </Panel>
+
+          <div className="space-y-5 lg:col-span-5">
+            <Panel className="p-6">
+              <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/60">{t.contact.directLine}</div>
+              <a
+                href="tel:+201095570140"
+                dir="ltr"
+                className="mt-3 block font-head text-[26px] font-semibold leading-none tracking-tight text-ink transition-colors hover:text-terra sm:text-[30px]"
+              >
+                {PHONE_DISPLAY}
+              </a>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-olive" />
+                <span className="font-tech text-[9px] tracking-[0.2em] text-ink2/70">
+                  {t.contact.responseNote}
+                </span>
+              </div>
+            </Panel>
+
+            <Panel className="p-6">
+              <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/60">{t.contact.next}</div>
+              <ol className="mt-4 space-y-3.5">
+                {t.contact.nextSteps.map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="font-tech text-[9px] tracking-[0.2em] text-terra">0{i + 1}</span>
+                    <span className="flex-1 font-hand text-[13.5px] leading-snug text-ink2">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </Panel>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════════ */
+
+function Footer({ t }) {
+  return (
+    <footer className="relative border-t border-ink/12 px-5 py-10 sm:px-8">
+      <div className="mx-auto max-w-[1400px]">
+        <Panel className="p-0">
+          <div className="grid grid-cols-2 divide-x divide-y divide-ink/12 md:grid-cols-4">
+            {[
+              [t.footer.drawnBy, t.footer.drawnByValue],
+              [t.footer.discipline, t.footer.disciplineValue],
+              [t.footer.sheet, t.footer.sheetValue],
+              [t.footer.rev, t.footer.revValue]
+            ].map(([k, v], i) => (
+              <div key={i} className="px-5 py-4">
+                <div className="font-tech text-[8px] tracking-[0.3em] text-ink2/55">{k}</div>
+                <div className="mt-1 font-tech text-[10.5px] tracking-[0.1em] text-ink">{v}</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col gap-3 border-t border-ink/12 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-hand text-[13px] text-ink2">{t.footer.line}</span>
+            <span className="font-tech text-[8.5px] tracking-[0.25em] text-ink2/50">
+              {t.footer.rights.replace('{year}', new Date().getFullYear())}
+            </span>
+          </div>
+        </Panel>
+      </div>
     </footer>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   APP
+   ══════════════════════════════════════════════════════════════ */
+
+function App() {
+  const [lang, setLang] = useState('en');
+  const [seed, setSeed] = useState(null);
+  const t = T[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.meta.title;
+  }, [lang, t]);
+
+  const handleRequest = (payload) => {
+    setSeed({ ...payload, t: Date.now() });
+    setTimeout(() => {
+      document.getElementById('diagnostics')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  return (
+    <div className="relative min-h-screen">
+      <ScrollProgress lang={lang} />
+      <Grain />
+      <Header lang={lang} setLang={setLang} t={t} />
+      <main className="relative z-[3]">
+        <Hero lang={lang} t={t} />
+        <Simulator onRequest={handleRequest} lang={lang} t={t} />
+        <CaseStudies lang={lang} t={t} />
+        <Contact seed={seed} lang={lang} t={t} />
+      </main>
+      <Footer t={t} />
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
+</script>
 </body>
 </html>
